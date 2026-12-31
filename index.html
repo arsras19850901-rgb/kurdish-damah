@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>دامەی کوردی | Kurdish Dama</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-deep: #120e0a;
+      --bg-mid: #1c150e;
+      --bg-card: #1f1710;
+      --bg-card-2: #291e14;
+      --border-gold: #543e21;
+      --gold-1: #ffe28a;
+      --gold-2: #f0c050;
+      --gold-3: #c9932c;
+      --emerald: #22c55e;
+      --ruby-1: #ee5c4b;
+      --ruby-2: #e14635;
+      --ruby-3: #992216;
+      --text-main: #f8f1e1;
+      --text-muted: #b8a382;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: #0b0805;
+      color: var(--text-main);
+      font-family: 'Vazirmatn', 'Tahoma', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    body {
+      display: flex; justify-content: center; align-items: center;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(240, 192, 80, 0.14), transparent 52%),
+        radial-gradient(circle at 50% 100%, rgba(201, 147, 44, 0.10), transparent 50%);
+    }
+
+    /* Main Mobile-First Container */
+    .app-container {
+      position: relative;
+      width: 100%; max-width: 440px; height: 100dvh;
+      display: flex; flex-direction: column; overflow: hidden;
+      background: linear-gradient(180deg, #1c150e 0%, #140f0a 52%, #120e0a 100%);
+      box-shadow: 0 0 65px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Subtle Kurdish Jajim Geometric Accent Corners */
+    .app-container::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.045; z-index: 0;
+      background-image:
+        repeating-linear-gradient(45deg, #f0c050 0, #f0c050 1px, transparent 1px, transparent 24px),
+        repeating-linear-gradient(-45deg, #f0c050 0, #f0c050 1px, transparent 1px, transparent 24px);
+    }
+
+    .screen {
+      position: relative; z-index: 1; display: none; flex-direction: column;
+      width: 100%; height: 100%; overflow: hidden;
+      animation: screenIn 0.2s ease-out;
+    }
+    .screen.active { display: flex; }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-area {
+      flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+    }
+    .scroll-area::-webkit-scrollbar { width: 4px; }
+    .scroll-area::-webkit-scrollbar-thumb { background: #543e21; border-radius: 99px; }
+
+    /* Glossy Gold & Ruby 3D Buttons */
+    .gold-btn {
+      background: linear-gradient(180deg, #ffe89e 0%, #f0c050 48%, #c9932c 100%);
+      color: #241605;
+      border: 1px solid #fff0b8;
+      box-shadow: 0 3px 0 #7a510c, 0 6px 14px rgba(201, 147, 44, 0.32), inset 0 1px 0 rgba(255,255,255,0.65);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .gold-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #7a510c; }
+    .gold-btn:disabled { opacity: 0.45; }
+
+    .ruby-btn {
+      background: linear-gradient(180deg, #f16757 0%, #e14635 55%, #a12518 100%);
+      border: 1.5px solid #ff9c8f;
+      color: #fff;
+      box-shadow: 0 4px 0 #63130b, 0 7px 14px rgba(0,0,0,0.5), inset 0 2px 2px rgba(255,255,255,0.28);
+      transition: transform 0.1s ease;
+    }
+    .ruby-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #63130b; }
+
+    .dama-card {
+      background: linear-gradient(180deg, #241b12 0%, #1a130c 100%);
+      border: 1px solid #543e21;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255, 226, 138, 0.08);
+    }
+    .dama-card-active {
+      border-color: #f0c050;
+      box-shadow: 0 0 14px rgba(240, 192, 80, 0.22), inset 0 1px 0 rgba(255, 226, 138, 0.25);
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff2bf 0%, #f0c050 55%, #c9932c 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; color: #f0c050;
+    }
+
+    .mode-banner {
+      position: relative; overflow: hidden; border-radius: 18px;
+      border: 1.5px solid rgba(240, 192, 80, 0.55);
+      background: linear-gradient(135deg, #21180f 0%, #120d08 55%, #261b10 100%);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,226,138,0.22);
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+    .mode-banner:active { transform: scale(0.975); border-color: #ffe28a; }
+
+    /* Avatar Circle */
+    .avatar-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 9999px; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #3a2a19, #17100a);
+      border: 2px solid #c9932c;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.65);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .frame-sun { box-shadow: 0 0 0 2.5px #ffe28a, 0 0 16px rgba(240, 192, 80, 0.72); }
+    .frame-jajim { box-shadow: 0 0 0 2.5px #b91c1c, 0 0 0 4.5px #f0c050; }
+    .level-star {
+      position: absolute; top: -4px; right: -4px; width: 20px; height: 20px;
+      background: linear-gradient(180deg, #ffe89e, #c9932c);
+      clip-path: polygon(50% 0%, 63% 32%, 98% 35%, 71% 57%, 79% 92%, 50% 73%, 21% 92%, 29% 57%, 2% 35%, 37% 32%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 900; color: #241605; z-index: 3;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      width: 46px; height: 24px; border-radius: 999px; background: #2d2116;
+      border: 1px solid #5c4324; position: relative; cursor: pointer; flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .toggle-switch.on { background: linear-gradient(180deg, #f3cb5b, #c9932c); border-color: #ffe8a3; }
+    .toggle-knob {
+      position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 999px;
+      background: #f8f3e8; box-shadow: 0 2px 4px rgba(0,0,0,0.5); transition: transform 0.2s ease;
+    }
+    .toggle-switch.on .toggle-knob { transform: translateX(22px); }
+
+    /* Kurdish Jajim Board Outer Frame */
+    .board-outer-frame {
+      padding: 8px; border-radius: 16px;
+      background: repeating-linear-gradient(
+        45deg,
+        #9b2226 0px, #9b2226 6px,
+        #f0c050 6px, #f0c050 10px,
+        #1f6f50 10px, #1f6f50 16px,
+        #f0e6d2 16px, #f0e6d2 19px
+      );
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .board-bezel {
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      background: #2b1a0c; position: relative; box-shadow: inset 0 0 0 2px #1a0e05;
+    }
+    #boardCanvas { width: 100%; height: 100%; display: block; touch-action: manipulation; cursor: pointer; }
+
+    /* Inputs */
+    .dama-input, .dama-select, .dama-textarea {
+      width: 100%; background: #120d08; border: 1px solid #5c4324; border-radius: 12px;
+      color: #f8f1e1; padding: 8px 11px; font-size: 12.5px; font-weight: 600; outline: none;
+    }
+    .dama-input:focus, .dama-select:focus, .dama-textarea:focus { border-color: #f0c050; }
+    .dama-range { width: 100%; accent-color: #f0c050; }
+
+    /* Podium spotlight */
+    .spotlight {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      width: 100px; height: 130px;
+      background: linear-gradient(180deg, rgba(240, 192, 80, 0.25) 0%, transparent 100%);
+      clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .gift-pulse { animation: giftBounce 2.2s infinite ease-in-out; }
+
+    .safe-top { padding-top: max(10px, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-container">
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 1: HOME                                                      -->
+    <!-- =================================================================== -->
+    <section id="screen-home" class="screen active">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between gap-2 shrink-0">
+        <!-- Player Card -->
+        <button id="homePlayerCard" type="button" class="flex items-center gap-2 dama-card rounded-2xl px-2 py-1.5 text-right active:scale-95 transition min-w-0 max-w-[162px]">
+          <div id="homeAvatarSlot"></div>
+          <div class="leading-tight min-w-0">
+            <div id="homePlayerName" class="text-[12px] font-extrabold text-white truncate">ئاراس</div>
+            <div class="flex items-center gap-1 text-[10.5px] font-bold text-[#f0c050]">
+              <span>🏆</span><span id="homeTrophies">۰</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Admin Crown / Shield Button -->
+        <button id="homeAdminBtn" type="button" class="shrink-0 flex flex-col items-center active:scale-90 transition" title="پنل مدیریت">
+          <div class="w-10 h-10 rounded-xl bg-[#261a10] border border-[#f0c050]/70 flex items-center justify-center text-[18px] shadow-[0_0_12px_rgba(240,192,80,0.28)]">🛡️</div>
+          <span class="text-[8.5px] font-extrabold text-[#ffe28a] mt-0.5" data-i18n="adminShort">مدیریت</span>
+        </button>
+
+        <!-- Currency Pills -->
+        <div class="flex flex-col gap-1 shrink-0">
+          <button id="homeCoinsPill" type="button" class="flex items-center justify-between gap-1 bg-[#18120c] border border-[#5c4324] rounded-full px-2 py-0.5 text-[10.5px] font-extrabold text-[#ffe28a] min-w-[92px]">
+            <span class="w-4 h-4 rounded-full gold-btn flex items-center justify-center text-[10px]">+</span>
+            <span id="homeCoins">۲٬۵۰۰</span><span>🪙</span>
+          </button>
+          <button id="homeTicketsPill" type="button" class="flex items-center justify-between gap-1 bg-[#18120c] border border-[#5c4324] rounded-full px-2 py-0.5 text-[10.5px] font-extrabold text-[#ead8b8] min-w-[92px]">
+            <span class="w-4 h-4 rounded-full gold-btn flex items-center justify-center text-[10px]">+</span>
+            <span id="homeTickets">۵</span><span>🎟️</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dismissible Exact Avatar Poster CTA Banner -->
+      <div id="avatarPosterBanner" class="px-3 mb-1 shrink-0 hidden">
+        <div class="dama-card dama-card-active rounded-2xl px-2.5 py-2 flex items-center justify-between gap-2">
+          <button id="bannerOpenSlicer" type="button" class="flex items-center gap-2 text-right min-w-0 flex-1">
+            <span class="text-[18px] shrink-0">🖼️</span>
+            <div class="min-w-0 leading-tight">
+              <div class="text-[10.5px] font-black text-[#ffe28a] truncate">بارگذاری پوستر اصلی آواتارها</div>
+              <div class="text-[9.5px] text-[#cbb591] truncate">برش خودکار هر ۲۰ چهره واقعی کوردی</div>
+            </div>
+          </button>
+          <button id="bannerDismiss" type="button" class="text-[11px] text-[#9e8766] px-1.5 py-1">✕</button>
+        </div>
+      </div>
+
+      <div class="flex-1 relative flex flex-col items-center justify-between px-4 py-1 overflow-hidden">
+        <!-- Floating Right Shortcuts -->
+        <div class="absolute right-2 top-[35%] flex flex-col gap-3 z-10">
+          <button id="btnDailyBonus" type="button" class="flex flex-col items-center gap-0.5 active:scale-90 transition">
+            <div class="w-10 h-10 rounded-2xl bg-[#271b11]/95 border border-[#755526] flex items-center justify-center text-[20px] shadow-lg relative">
+              📅<span id="dailyDot" class="absolute -top-1 -left-1 w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            </div>
+            <span class="text-[9px] font-bold text-[#e7d5b2]" data-i18n="dailyReward">جایزه روزانه</span>
+          </button>
+          <button id="btnMissions" type="button" class="flex flex-col items-center gap-0.5 active:scale-90 transition">
+            <div class="w-10 h-10 rounded-2xl bg-[#271b11]/95 border border-[#755526] flex items-center justify-center text-[20px] shadow-lg">📜</div>
+            <span class="text-[9px] font-bold text-[#e7d5b2]" data-i18n="missions">ماموریت</span>
+          </button>
+          <button id="btnHomeAch" type="button" class="flex flex-col items-center gap-0.5 active:scale-90 transition">
+            <div class="w-10 h-10 rounded-2xl bg-[#271b11]/95 border border-[#755526] flex items-center justify-center text-[20px] shadow-lg">🏆</div>
+            <span class="text-[9px] font-bold text-[#e7d5b2]" data-i18n="achievements">دستاورد</span>
+          </button>
+        </div>
+
+        <!-- Crest Logo with 21-ray Kurdish Sun -->
+        <div class="flex flex-col items-center shrink-0">
+          <svg viewBox="0 0 260 108" class="w-[222px] h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.8)]">
+            <defs>
+              <linearGradient id="crestG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff2b8"/>
+                <stop offset="50%" stop-color="#f0c050"/>
+                <stop offset="100%" stop-color="#b57d18"/>
+              </linearGradient>
+            </defs>
+            <circle cx="106" cy="42" r="18" fill="#1e1e21" stroke="url(#crestG)" stroke-width="2.5"/>
+            <circle cx="154" cy="42" r="18" fill="#f3ead9" stroke="url(#crestG)" stroke-width="2.5"/>
+            <g id="crestSun" transform="translate(130,36)"></g>
+            <rect x="38" y="60" width="184" height="36" rx="10" fill="#1b120a" stroke="url(#crestG)" stroke-width="2.5"/>
+            <text x="130" y="86" text-anchor="middle" fill="url(#crestG)" font-weight="900" font-size="24">دامەی کوردی</text>
+          </svg>
+          <p class="text-[10.5px] font-bold text-[#e5be6a] -mt-1" data-i18n="tagline">میراث کهن، میدان رقابت شهرها</p>
+        </div>
+
+        <!-- 4 Luxury Dark-Gold Mode Cards -->
+        <div class="w-full max-w-[276px] flex flex-col gap-2.5 my-auto z-[5]">
+          <button id="modeCities" type="button" class="mode-banner py-3 px-4 flex flex-col items-center justify-center">
+            <div class="flex items-center gap-2">
+              <span class="text-[20px]">🏙️</span>
+              <span class="text-[18.5px] font-black gold-text" data-i18n="cityGroupsMode">گروه شهرها (آنلاین)</span>
+            </div>
+            <span id="homeCitiesLive" class="text-[10px] font-bold text-emerald-400 mt-0.5">۱۴ شهر • ۱۲ تیم فعال</span>
+          </button>
+
+          <button id="modeTraining" type="button" class="mode-banner py-3 px-4 flex items-center justify-center gap-2.5">
+            <span class="text-[20px]">♟️</span>
+            <span class="text-[18.5px] font-black gold-text" data-i18n="trainingMode">بازی تمرینی</span>
+          </button>
+
+          <button id="modeLeague" type="button" class="mode-banner py-3 px-4 flex items-center justify-center gap-2.5">
+            <span id="homeCityBadgeCount" class="absolute top-1.5 right-2 bg-[#c93824] border border-[#ff9c8f] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">۱۴ شهر</span>
+            <span class="text-[20px]">👑</span>
+            <span class="text-[18.5px] font-black gold-text" data-i18n="leagueMode">چالش و لیگ شهرها</span>
+          </button>
+
+          <button id="modeFriends" type="button" class="mode-banner py-3 px-4 flex items-center justify-center gap-2.5">
+            <span class="text-[20px]">🤝</span>
+            <span class="text-[18.5px] font-black gold-text" data-i18n="friendsMode">بازی با دوستان</span>
+          </button>
+        </div>
+
+        <!-- Bottom Utility Floaters -->
+        <div class="w-full flex items-end justify-between px-1 pb-1 shrink-0 z-10">
+          <button id="btnFloatGift" type="button" class="flex flex-col items-center active:scale-90 transition">
+            <span class="text-[30px] leading-none gift-pulse">🎁</span>
+            <span id="floatGiftTimer" class="text-[9px] font-extrabold bg-[#1a120a] border border-[#f0c050]/70 text-[#ffe28a] rounded-full px-2 py-0.5 -mt-0.5">آماده!</span>
+          </button>
+          <button id="btnLangQuick" type="button" class="dama-card border-[#f0c050]/60 rounded-full px-3 py-1.5 text-[11px] font-extrabold text-[#ffe28a] active:scale-90 transition">
+            کوردی / فارسی
+          </button>
+        </div>
+      </div>
+
+      <!-- Fixed 4-Tab Bottom Navigation -->
+      <nav class="safe-bottom px-3 pt-2 bg-[#16100a]/95 border-t border-[#42301b] grid grid-cols-4 gap-2 shrink-0">
+        <button data-nav="leaderboard" type="button" class="flex flex-col items-center gap-0.5">
+          <div class="ruby-btn w-full h-11 rounded-2xl flex items-center justify-center text-[20px]">🏅</div>
+          <span class="text-[10.5px] font-extrabold text-[#f2dfb7]" data-i18n="navRank">رده‌بندی</span>
+        </button>
+        <button data-nav="settings" type="button" class="flex flex-col items-center gap-0.5">
+          <div class="ruby-btn w-full h-11 rounded-2xl flex items-center justify-center text-[20px]">⚙️</div>
+          <span class="text-[10.5px] font-extrabold text-[#f2dfb7]" data-i18n="navSettings">تنظیمات</span>
+        </button>
+        <button data-nav="shop" type="button" class="flex flex-col items-center gap-0.5">
+          <div class="ruby-btn w-full h-11 rounded-2xl flex items-center justify-center text-[20px]">🛒</div>
+          <span class="text-[10.5px] font-extrabold text-[#f2dfb7]" data-i18n="navShop">فروشگاه</span>
+        </button>
+        <button data-nav="profile" type="button" class="flex flex-col items-center gap-0.5">
+          <div class="ruby-btn w-full h-11 rounded-2xl flex items-center justify-center text-[20px]">👤</div>
+          <span class="text-[10.5px] font-extrabold text-[#f2dfb7]" data-i18n="navProfile">پروفایل</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 2: CITY GROUPS & TEAMS                                       -->
+    <!-- =================================================================== -->
+    <section id="screen-cities" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between gap-2 shrink-0">
+        <button id="citiesAdminQuick" type="button" class="dama-card border-[#f0c050]/60 rounded-xl px-2.5 py-2 text-[11px] font-extrabold text-[#ffe28a]">+ شهر/تیم</button>
+        <h2 class="text-[18px] font-black gold-text" data-i18n="cityGroupsTitle">گروه شهرها و تیم‌ها</h2>
+        <button data-back="home" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+
+      <div class="px-3 pb-2 space-y-2 shrink-0">
+        <input id="citySearchInput" type="text" class="dama-input" placeholder="جستجوی نام شهر یا منطقه..." />
+        <div id="regionFilterBar" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div id="cityListContainer" class="scroll-area px-3 pb-6 space-y-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: CITY DETAIL & TEAMS                                       -->
+    <!-- =================================================================== -->
+    <section id="screen-city-detail" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between gap-2 shrink-0">
+        <button id="cityDetailAddTeam" type="button" class="dama-card border-[#f0c050]/60 rounded-xl px-2.5 py-2 text-[10.5px] font-extrabold text-[#ffe28a]">+ تیم جدید</button>
+        <h2 id="cityDetailTitle" class="text-[17px] font-black gold-text truncate">شهر</h2>
+        <button data-back="cities" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+      <div id="cityDetailBody" class="scroll-area px-3 pb-6 space-y-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 4: PROFILE                                                   -->
+    <!-- =================================================================== -->
+    <section id="screen-profile" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between shrink-0">
+        <div class="w-10"></div>
+        <h2 class="text-[18px] font-black gold-text" data-i18n="navProfile">پروفایل</h2>
+        <button data-back="home" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+      <div id="profileBody" class="scroll-area px-3 pb-6 space-y-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 5: LEADERBOARD (INDIVIDUAL / TEAMS / CITIES)                 -->
+    <!-- =================================================================== -->
+    <section id="screen-leaderboard" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between shrink-0">
+        <div class="w-10"></div>
+        <h2 class="text-[18px] font-black gold-text" data-i18n="navRank">رده‌بندی</h2>
+        <button data-back="home" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+      <div class="px-3 pb-2 grid grid-cols-3 gap-1.5 shrink-0">
+        <button data-lbmode="players" type="button" class="lbmode-btn gold-btn rounded-xl py-1.5 text-[12px] font-extrabold">انفرادی</button>
+        <button data-lbmode="teams" type="button" class="lbmode-btn dama-card rounded-xl py-1.5 text-[12px] font-bold text-[#cbb591]">تیم‌ها</button>
+        <button data-lbmode="cities" type="button" class="lbmode-btn dama-card rounded-xl py-1.5 text-[12px] font-bold text-[#cbb591]">شهرها</button>
+      </div>
+      <div id="lbSubTabs" class="px-3 pb-2 grid grid-cols-3 gap-1.5 shrink-0">
+        <button data-lbsub="daily" type="button" class="lbsub-btn dama-card rounded-lg py-1 text-[10.5px] font-bold text-[#cbb591]">روزانه</button>
+        <button data-lbsub="weekly" type="button" class="lbsub-btn dama-card rounded-lg py-1 text-[10.5px] font-bold text-[#cbb591]">هفتگی</button>
+        <button data-lbsub="all" type="button" class="lbsub-btn gold-btn rounded-lg py-1 text-[10.5px] font-extrabold">کل</button>
+      </div>
+      <div id="lbPodium" class="px-3 pt-2 pb-1 shrink-0"></div>
+      <div id="lbRows" class="scroll-area px-3 py-2 space-y-2"></div>
+      <div id="lbStickySelf" class="safe-bottom px-3 pt-2 pb-2 bg-[#140e09] border-t border-[#4e3a20] shrink-0"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 6: ACHIEVEMENTS                                              -->
+    <!-- =================================================================== -->
+    <section id="screen-achievements" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between shrink-0">
+        <span id="achCounter" class="text-[11px] font-extrabold text-[#ffe28a] bg-[#241a10] border border-[#614824] rounded-full px-2.5 py-1">۰ / ۱۰</span>
+        <h2 class="text-[18px] font-black gold-text" data-i18n="achievements">دستاوردها</h2>
+        <button data-back="home" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+      <div id="achievementsList" class="scroll-area px-3 pb-6 space-y-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 7: SHOP                                                      -->
+    <!-- =================================================================== -->
+    <section id="screen-shop" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between shrink-0">
+        <span class="bg-[#18120c] border border-[#5c4324] rounded-full px-2.5 py-1 text-[11px] font-extrabold text-[#ffe28a]">🪙 <span id="shopCoins">۰</span></span>
+        <h2 class="text-[18px] font-black gold-text" data-i18n="navShop">فروشگاه</h2>
+        <button data-back="home" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+      <div class="px-3 pb-2 grid grid-cols-4 gap-1.5 shrink-0">
+        <button data-stab="coins" type="button" class="stab-btn gold-btn rounded-xl py-1.5 text-[11px] font-extrabold">سکه‌ها</button>
+        <button data-stab="tickets" type="button" class="stab-btn dama-card rounded-xl py-1.5 text-[11px] font-bold text-[#cbb591]">بلیط‌ها</button>
+        <button data-stab="chat" type="button" class="stab-btn dama-card rounded-xl py-1.5 text-[11px] font-bold text-[#cbb591]">چت</button>
+        <button data-stab="vip" type="button" class="stab-btn dama-card rounded-xl py-1.5 text-[11px] font-bold text-[#ffe28a]">VIP</button>
+      </div>
+      <div id="shopBody" class="scroll-area px-3 pb-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 8: SETTINGS                                                  -->
+    <!-- =================================================================== -->
+    <section id="screen-settings" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between shrink-0">
+        <div class="w-10"></div>
+        <h2 class="text-[18px] font-black gold-text" data-i18n="navSettings">تنظیمات</h2>
+        <button data-back="home" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+      <div id="settingsBody" class="scroll-area px-3 pb-6 space-y-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 9: ADMIN PANEL                                               -->
+    <!-- =================================================================== -->
+    <section id="screen-admin" class="screen">
+      <header class="safe-top px-3 pb-2 flex items-center justify-between shrink-0">
+        <button id="adminLockBtn" type="button" class="dama-card rounded-xl px-2.5 py-1.5 text-[10.5px] font-bold text-rose-300">🔒 قفل</button>
+        <h2 class="text-[17px] font-black gold-text">پنل مدیریت بازی</h2>
+        <button data-back="home" type="button" class="ruby-btn w-10 h-9 rounded-xl flex items-center justify-center text-[17px] font-black">↩</button>
+      </header>
+      <div class="px-3 pb-2 flex gap-1.5 overflow-x-auto shrink-0">
+        <button data-atab="cities" type="button" class="atab-btn gold-btn rounded-xl px-3 py-1.5 text-[11px] font-extrabold shrink-0">شهرها</button>
+        <button data-atab="teams" type="button" class="atab-btn dama-card rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#cbb591] shrink-0">تیم‌ها</button>
+        <button data-atab="avatars" type="button" class="atab-btn dama-card rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#cbb591] shrink-0">آواتارها</button>
+        <button data-atab="security" type="button" class="atab-btn dama-card rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#cbb591] shrink-0">امنیت</button>
+        <button data-atab="backup" type="button" class="atab-btn dama-card rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#cbb591] shrink-0">پشتیبان</button>
+      </div>
+      <div id="adminBody" class="scroll-area px-3 pb-6 space-y-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 10: PLAYABLE KURDISH DAMA MATCH                              -->
+    <!-- =================================================================== -->
+    <section id="screen-game" class="screen">
+      <div class="safe-top flex flex-col justify-between h-full px-3 pb-2 gap-1.5">
+        <!-- Opponent Bar -->
+        <div class="dama-card rounded-2xl px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <div id="gameOppAvatar"></div>
+            <div class="min-w-0 leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span id="gameOppName" class="text-[12.5px] font-extrabold text-white truncate">حریف</span>
+                <span id="gameOppCityBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#f0c050]/15 border border-[#f0c050]/40 text-[#ffe28a] truncate">سنندج</span>
+              </div>
+              <div id="gameOppStatus" class="text-[10px] text-[#b8a382]">مهره سیاه</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-black shrink-0">
+            <span class="bg-[#120d08] border border-[#4a371e] rounded-lg px-2 py-0.5">⚪ <span id="gameOppCap">۰</span></span>
+            <span class="bg-[#120d08] border border-[#f0c050]/40 rounded-lg px-2 py-0.5 text-[#ffe28a]">☀️ <span id="gameOppDamas">۰</span></span>
+          </div>
+        </div>
+
+        <!-- Status Strip -->
+        <div class="flex items-center justify-between px-1 text-[10.5px] font-bold shrink-0">
+          <span id="gameMatchBadge" class="bg-[#23190f] border border-[#5a4221] rounded-full px-2.5 py-0.5 text-[#ffe28a]">تمرینی</span>
+          <span id="gameGuideToast" class="text-emerald-300 truncate max-w-[195px]">نوبت شماست</span>
+          <span id="gameScoreRatio" class="bg-[#23190f] border border-[#5a4221] rounded-full px-2.5 py-0.5 text-[#f0c050]">۱۶ - ۱۶</span>
+        </div>
+
+        <!-- Board Canvas -->
+        <div class="flex-1 flex items-center justify-center min-h-0">
+          <div class="board-outer-frame w-full max-w-[392px]">
+            <div class="board-bezel">
+              <canvas id="boardCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player Bar -->
+        <div class="dama-card dama-card-active rounded-2xl px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <div id="gamePlayerAvatar"></div>
+            <div class="min-w-0 leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span id="gamePlayerName" class="text-[12.5px] font-extrabold text-white truncate">ئاراس</span>
+                <span id="gamePlayerCityBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 truncate">پیرانشهر</span>
+              </div>
+              <div id="gamePlayerStatus" class="text-[10px] text-emerald-400 font-bold">مهره سفید • نوبت شماست</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-black shrink-0">
+            <span class="bg-[#120d08] border border-[#4a371e] rounded-lg px-2 py-0.5">⚫ <span id="gamePlayerCap">۰</span></span>
+            <span class="bg-[#120d08] border border-[#f0c050]/40 rounded-lg px-2 py-0.5 text-[#ffe28a]">☀️ <span id="gamePlayerDamas">۰</span></span>
+          </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="grid grid-cols-5 gap-1.5 shrink-0 safe-bottom">
+          <button id="gUndoBtn" type="button" class="dama-card rounded-xl py-2 flex flex-col items-center text-[9.5px] font-bold text-[#f2dfb7] disabled:opacity-40"><span class="text-[14px]">↩</span>بازگشت</button>
+          <button id="gHintBtn" type="button" class="dama-card rounded-xl py-2 flex flex-col items-center text-[9.5px] font-bold text-[#ffe28a]"><span class="text-[14px]">💡</span>راهنما</button>
+          <button id="gRestartBtn" type="button" class="dama-card rounded-xl py-2 flex flex-col items-center text-[9.5px] font-bold text-[#f2dfb7]"><span class="text-[14px]">🔄</span>مجدد</button>
+          <button id="gSfxBtn" type="button" class="dama-card rounded-xl py-2 flex flex-col items-center text-[9.5px] font-bold text-[#f2dfb7]"><span id="gSfxIcon" class="text-[14px]">🔊</span>صدا</button>
+          <button id="gExitBtn" type="button" class="ruby-btn rounded-xl py-2 flex flex-col items-center text-[9.5px] font-extrabold"><span class="text-[14px]">🏠</span>خروج</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOBAL MODAL -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3">
+      <div class="w-full max-w-[408px] max-h-[90dvh] flex flex-col bg-[#1b140d] border-2 border-[#755526] rounded-3xl shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-[#140e09] border-b border-[#3e2e1a] shrink-0">
+          <h3 id="modalTitle" class="text-[14.5px] font-black gold-text truncate">عنوان</h3>
+          <button id="modalCloseBtn" type="button" class="w-8 h-8 rounded-full bg-[#2e2215] border border-[#5e4421] text-[#f2dfb7] font-bold shrink-0">✕</button>
+        </div>
+        <div id="modalBody" class="p-3.5 overflow-y-auto scroll-area text-[12.5px] leading-relaxed text-[#f0e4cd]"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="globalToast" class="fixed top-14 left-1/2 -translate-x-1/2 z-[90] hidden bg-[#1d140b]/95 border border-[#f0c050] text-[#ffe599] text-[11.5px] font-extrabold px-4 py-2 rounded-full shadow-2xl whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =======================================================================
+      // 1. TELEGRAM SDK & UTILITIES
+      // =======================================================================
+      const tg = window.Telegram?.WebApp;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          tg.setHeaderColor?.('#120e0a');
+          tg.setBackgroundColor?.('#120e0a');
+        } catch (e) {}
+      }
+      const tgUser = tg?.initDataUnsafe?.user;
+      const toFa = (v) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const fmt = (n) => toFa(Number(n || 0).toLocaleString('en-US').replace(/,/g, '٬'));
+      const uid = (prefix) => `${prefix}_${Date.now()}_${Math.floor(Math.random() * 9999)}`;
+
+      function haptic(type = 'light') {
+        try {
+          if (type === 'success' || type === 'error' || type === 'warning') tg?.HapticFeedback?.notificationOccurred?.(type);
+          else tg?.HapticFeedback?.impactOccurred?.(type);
+        } catch (e) {}
+      }
+
+      function toast(msg, ms = 2200) {
+        const el = document.getElementById('globalToast');
+        el.textContent = msg; el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), ms);
+      }
+
+      function copyText(txt) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      // Build 21-ray Kurdish Sun inside Crest
+      (() => {
+        const g = document.getElementById('crestSun');
+        if (!g) return;
+        const pts = [];
+        for (let i = 0; i < 42; i++) {
+          const a = (Math.PI * i) / 21 - Math.PI / 2;
+          const r = i % 2 === 0 ? 18 : 9;
+          pts.push(`${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`);
+        }
+        g.innerHTML = `<polygon points="${pts.join(' ')}" fill="#ffe28a" stroke="#99640b" stroke-width="0.6"/><circle r="7" fill="#fff4c4"/>`;
+      })();
+
+      // =======================================================================
+      // 2. BILINGUAL I18N (Persian / کوردی سۆرانی)
+      // =======================================================================
+      const I18N = {
+        fa: {
+          tagline: 'میراث کهن، میدان رقابت شهرها',
+          cityGroupsMode: 'گروه شهرها (آنلاین)',
+          cityGroupsTitle: 'گروه شهرها و تیم‌ها',
+          trainingMode: 'بازی تمرینی',
+          leagueMode: 'چالش و لیگ شهرها',
+          friendsMode: 'بازی با دوستان',
+          dailyReward: 'جایزه روزانه',
+          missions: 'ماموریت',
+          achievements: 'دستاوردها',
+          navRank: 'رده‌بندی',
+          navSettings: 'تنظیمات',
+          navShop: 'فروشگاه',
+          navProfile: 'پروفایل',
+          adminShort: 'مدیریت',
+          darWhite: 'دار سفید',
+          darBlack: 'دار سیاه',
+          aghaPromoted: 'دار آغا شد! ☀️',
+          mustCapture: 'زدن اجباری: بیشترین دار را بزنید!',
+          yourTurn: 'نوبت شماست',
+          oppTurn: 'نوبت حریف...',
+          gameOver: 'پایان بازی',
+        },
+        ckb: {
+          tagline: 'میراتی دێرین، گۆڕەپانی شارەکان',
+          cityGroupsMode: 'گرووپی شارەکان (ئۆنلاین)',
+          cityGroupsTitle: 'گرووپی شارەکان و تیمەکان',
+          trainingMode: 'یاری مەشق',
+          leagueMode: 'چاڵنج و خولی شارەکان',
+          friendsMode: 'یاری لەگەڵ هاوڕێ',
+          dailyReward: 'خەڵاتی ڕۆژانە',
+          missions: 'ئەرکەکان',
+          achievements: 'دەستکەوتەکان',
+          navRank: 'ڕیزبەندی',
+          navSettings: 'ڕێکخستن',
+          navShop: 'فرۆشگا',
+          navProfile: 'پڕۆفایل',
+          adminShort: 'بەڕێوەبەر',
+          darWhite: 'داری سپی',
+          darBlack: 'داری ڕەش',
+          aghaPromoted: 'دارەکە بوو بە ئاغا! ☀️',
+          mustCapture: 'لێدانی زۆرەملێ: زۆرترین دار لێ بدە!',
+          yourTurn: 'نۆرەی تۆیە',
+          oppTurn: 'نۆرەی ڕکابەر...',
+          gameOver: 'کۆتایی یاری',
+        }
+      };
+
+      function applyLang() {
+        const d = I18N[state.language] || I18N.fa;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
+        });
+      }
+
+      // =======================================================================
+      // 3. EXACT 20 KURDISH AVATARS + 4-TIER LOADER + INDEXEDDB + POSTER SLICER
+      // =======================================================================
+      const AVATAR_IDS = [
+        ...Array.from({ length: 10 }, (_, i) => `woman_${i + 1}`),
+        ...Array.from({ length: 10 }, (_, i) => `man_${i + 1}`),
+      ];
+      const avatarMeta = (id) => {
+        const isW = id.startsWith('woman_');
+        const num = Number(id.split('_')[1]);
+        return { id, isW, num, label: `${isW ? 'بانو' : 'مرد'} ${toFa(num)}`, file: `./avatars/${id}.png` };
+      };
+
+      // In-memory cache of exact cropped DataURLs
+      const exactAvatarCache = {};
+      const AVATAR_LS_KEY = 'kurdish_dama_exact_avatars_v1';
+      const IDB_NAME = 'KurdishDamaAvatarDB';
+      const IDB_STORE = 'avatars';
+
+      function openAvatarIDB() {
+        return new Promise((resolve) => {
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE); };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      async function saveAvatarsToStorage(map) {
+        Object.assign(exactAvatarCache, map);
+        try {
+          const db = await openAvatarIDB();
+          if (db) {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            const st = tx.objectStore(IDB_STORE);
+            Object.entries(map).forEach(([k, v]) => st.put(v, k));
+          }
+        } catch (e) {}
+        try { localStorage.setItem(AVATAR_LS_KEY, JSON.stringify(exactAvatarCache)); } catch (e) {}
+      }
+
+      async function loadAvatarsFromStorage() {
+        // Tier 1: IndexedDB
+        try {
+          const db = await openAvatarIDB();
+          if (db) {
+            await new Promise((resolve) => {
+              const tx = db.transaction(IDB_STORE, 'readonly');
+              const st = tx.objectStore(IDB_STORE);
+              let left = AVATAR_IDS.length;
+              AVATAR_IDS.forEach((id) => {
+                const req = st.get(id);
+                req.onsuccess = () => { if (req.result) exactAvatarCache[id] = req.result; if (--left === 0) resolve(); };
+                req.onerror = () => { if (--left === 0) resolve(); };
+              });
+            });
+          }
+        } catch (e) {}
+        // Tier 1b: localStorage fallback
+        if (Object.keys(exactAvatarCache).length === 0) {
+          try {
+            const raw = localStorage.getItem(AVATAR_LS_KEY);
+            if (raw) Object.assign(exactAvatarCache, JSON.parse(raw));
+          } catch (e) {}
+        }
+        updatePosterBannerVisibility();
+        if (Object.keys(exactAvatarCache).length > 0) refreshCurrentScreen();
+        // Tier 3: Try silent auto-crop from hosted ./avatars_poster.jpg or .png if still empty
+        if (Object.keys(exactAvatarCache).length === 0) tryAutoCropHostedPoster();
+      }
+
+      async function clearAvatarCache() {
+        AVATAR_IDS.forEach((id) => delete exactAvatarCache[id]);
+        try {
+          const db = await openAvatarIDB();
+          if (db) db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).clear();
+        } catch (e) {}
+        try { localStorage.removeItem(AVATAR_LS_KEY); } catch (e) {}
+        updatePosterBannerVisibility();
+        refreshCurrentScreen();
+      }
+
+      const DEFAULT_CROP = {
+        xOffset: 0.0,
+        colSpread: 0.190,
+        wRow1Y: 0.285,
+        wRow2Y: 0.455,
+        mRow1Y: 0.710,
+        mRow2Y: 0.880,
+        radius: 0.068,
+      };
+
+      function getCropCircles(cfg = DEFAULT_CROP) {
+        const xs = [-2, -1, 0, 1, 2].map((i) => 0.500 + cfg.xOffset + i * cfg.colSpread);
+        const list = [];
+        xs.forEach((x, c) => list.push({ id: `woman_${c + 1}`, x, y: cfg.wRow1Y, r: cfg.radius, isW: true, num: c + 1 }));
+        xs.forEach((x, c) => list.push({ id: `woman_${c + 6}`, x, y: cfg.wRow2Y, r: cfg.radius, isW: true, num: c + 6 }));
+        xs.forEach((x, c) => list.push({ id: `man_${c + 1}`, x, y: cfg.mRow1Y, r: cfg.radius, isW: false, num: c + 1 }));
+        xs.forEach((x, c) => list.push({ id: `man_${c + 6}`, x, y: cfg.mRow2Y, r: cfg.radius, isW: false, num: c + 6 }));
+        return list;
+      }
+
+      function cropAllFromImage(img, cfg = DEFAULT_CROP, outSize = 180) {
+        const result = {};
+        const circles = getCropCircles(cfg);
+        const c = document.createElement('canvas');
+        c.width = outSize; c.height = outSize;
+        const cx = c.getContext('2d');
+        for (const item of circles) {
+          const sx = item.x * img.naturalWidth;
+          const sy = item.y * img.naturalHeight;
+          const sr = item.r * img.naturalWidth;
+          cx.clearRect(0, 0, outSize, outSize);
+          cx.save();
+          cx.beginPath();
+          cx.arc(outSize / 2, outSize / 2, outSize / 2, 0, Math.PI * 2);
+          cx.closePath();
+          cx.clip();
+          cx.drawImage(img, sx - sr, sy - sr, sr * 2, sr * 2, 0, 0, outSize, outSize);
+          cx.restore();
+          try {
+            result[item.id] = c.toDataURL('image/webp', 0.88);
+          } catch (e) {
+            result[item.id] = c.toDataURL('image/jpeg', 0.88);
+          }
+        }
+        return result;
+      }
+
+      function tryAutoCropHostedPoster() {
+        ['./avatars_poster.jpg', './avatars_poster.png'].forEach((src) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = async () => {
+            if (Object.keys(exactAvatarCache).length > 0) return;
+            try {
+              const map = cropAllFromImage(img, DEFAULT_CROP, 180);
+              await saveAvatarsToStorage(map);
+              updatePosterBannerVisibility();
+              refreshCurrentScreen();
+            } catch (e) {}
+          };
+          img.src = src;
+        });
+      }
+
+      function countLoadedAvatars() {
+        return AVATAR_IDS.filter((id) => Boolean(exactAvatarCache[id])).length;
+      }
+
+      function updatePosterBannerVisibility() {
+        const b = document.getElementById('avatarPosterBanner');
+        if (!b) return;
+        const hide = countLoadedAvatars() >= 20 || state.dismissedPosterBanner;
+        b.classList.toggle('hidden', hide);
+      }
+
+      // Honest Elegant Medallion Emblem Fallback (NO fake cartoon SVG human faces!)
+      function makeMedallionFallback(id) {
+        const m = avatarMeta(id);
+        const bg = m.isW ? '#4a1b24' : '#1b2b3a';
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="mg" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="${bg}"/>
+              <stop offset="100%" stop-color="#140d07"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="49" fill="url(#mg)"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#f0c050" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.65"/>
+          <circle cx="50" cy="37" r="9" fill="#f0c050" opacity="0.28"/>
+          <text x="50" y="42" text-anchor="middle" fill="#ffe28a" font-size="14" font-weight="900">☀</text>
+          <text x="50" y="64" text-anchor="middle" fill="#ffe28a" font-family="Tahoma, Arial" font-size="13" font-weight="800">${m.label}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+      const medallionCache = {};
+
+      function renderAvatar(id, size = 42, frame = null, levelBadge = null) {
+        const safeId = AVATAR_IDS.includes(id) ? id : 'man_1';
+        if (!medallionCache[safeId]) medallionCache[safeId] = makeMedallionFallback(safeId);
+        const fr = frame === null ? (state?.activeFrame || 'default') : frame;
+        const frClass = fr === 'sun' ? 'frame-sun' : fr === 'jajim' ? 'frame-jajim' : '';
+        const cached = exactAvatarCache[safeId];
+        const src = cached || `./avatars/${safeId}.png`;
+        const star = levelBadge !== null ? `<div class="level-star">${toFa(levelBadge)}</div>` : '';
+        return `
+          <div class="avatar-wrap" style="width:${size}px;height:${size}px;">
+            <div class="avatar-inner ${frClass}">
+              <img src="${src}" alt="${avatarMeta(safeId).label}" onerror="this.onerror=null;this.src='${medallionCache[safeId]}';" />
+            </div>
+            ${star}
+          </div>`;
+      }
+
+      // Dedicated Exact Poster Auto-Slicer Modal
+      function openPosterSlicerModal() {
+        const cfg = { ...DEFAULT_CROP };
+        let loadedImg = null;
+        let lastCrops = {};
+
+        openModal('ابزار برش دقیق خودکار آواتارها', `
+          <div class="space-y-3">
+            <p class="text-[11.5px] text-[#cbb591] bg-[#120d08] border border-[#4e3a20] rounded-xl p-2.5">
+              تصویر پوستر اصلی ۲۰ آواتار کوردی را انتخاب کنید. حلقه‌های برش به‌صورت خودکار روی چهره‌ها تنظیم می‌شوند و می‌توانید با لغزنده‌ها دقت آن را میلی‌متری تنظیم کنید.
+            </p>
+            <label class="block w-full gold-btn rounded-xl py-2.5 text-center font-black text-[12.5px] cursor-pointer">
+              📤 انتخاب تصویر پوستر اصلی آواتارها
+              <input id="slicerFileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <div id="slicerWorkspace" class="hidden space-y-2.5">
+              <div class="rounded-2xl overflow-hidden border border-[#f0c050]/60 bg-black">
+                <canvas id="slicerCanvas" class="w-full h-auto block"></canvas>
+              </div>
+
+              <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-[10.5px] bg-[#120d08] p-2.5 rounded-xl border border-[#4a361d]">
+                <label>جابه‌جایی افقی <input id="slX" type="range" min="-0.08" max="0.08" step="0.002" value="${cfg.xOffset}" class="dama-range" /></label>
+                <label>فاصله ستون‌ها <input id="slS" type="range" min="0.14" max="0.23" step="0.002" value="${cfg.colSpread}" class="dama-range" /></label>
+                <label>ردیف بانوان ۱ <input id="slW1" type="range" min="0.15" max="0.40" step="0.002" value="${cfg.wRow1Y}" class="dama-range" /></label>
+                <label>ردیف بانوان ۲ <input id="slW2" type="range" min="0.32" max="0.58" step="0.002" value="${cfg.wRow2Y}" class="dama-range" /></label>
+                <label>ردیف مردان ۱ <input id="slM1" type="range" min="0.58" max="0.82" step="0.002" value="${cfg.mRow1Y}" class="dama-range" /></label>
+                <label>ردیف مردان ۲ <input id="slM2" type="range" min="0.75" max="0.96" step="0.002" value="${cfg.mRow2Y}" class="dama-range" /></label>
+                <label class="col-span-2">اندازه دایره برش <input id="slR" type="range" min="0.042" max="0.105" step="0.001" value="${cfg.radius}" class="dama-range" /></label>
+              </div>
+
+              <button id="slResetBtn" type="button" class="w-full dama-card rounded-xl py-1.5 text-[11px] font-bold text-[#ffe28a]">بازنشانی به تنظیم دقیق پیش‌فرض</button>
+
+              <div class="text-[11px] font-bold text-[#e7d3af]">پیش‌نمایش زنده ۲۰ آواتار:</div>
+              <div id="slPreviewGrid" class="grid grid-cols-5 gap-1.5 bg-[#120d08] p-2 rounded-xl border border-[#4a361d]"></div>
+
+              <button id="slApplyBtn" type="button" class="w-full gold-btn rounded-xl py-2.5 font-black text-[12.5px]">✅ ذخیره و اعمال هر ۲۰ آواتار در کل بازی</button>
+              <button id="slDownloadAllBtn" type="button" class="w-full dama-card border-emerald-500/60 rounded-xl py-2 font-extrabold text-emerald-300 text-[12px]">⬇️ دانلود یکجای همه ۲۰ فایل (PNG)</button>
+              <div id="slSingleDownloads" class="grid grid-cols-4 gap-1 text-[9.5px]"></div>
+            </div>
+
+            <button id="slClearCacheBtn" type="button" class="w-full dama-card border-rose-500/40 rounded-xl py-2 text-[11px] font-bold text-rose-300">🗑️ حذف کش پوستر ذخیره‌شده</button>
+          </div>
+        `);
+
+        const slCanvas = document.getElementById('slicerCanvas');
+        const slCtx = slCanvas?.getContext('2d');
+
+        const redraw = () => {
+          if (!loadedImg || !slCanvas) return;
+          const maxW = 360;
+          const scale = maxW / loadedImg.naturalWidth;
+          slCanvas.width = Math.round(loadedImg.naturalWidth * scale);
+          slCanvas.height = Math.round(loadedImg.naturalHeight * scale);
+          slCtx.drawImage(loadedImg, 0, 0, slCanvas.width, slCanvas.height);
+
+          const circles = getCropCircles(cfg);
+          circles.forEach((it) => {
+            const x = it.x * slCanvas.width;
+            const y = it.y * slCanvas.height;
+            const r = it.r * slCanvas.width;
+            slCtx.beginPath();
+            slCtx.arc(x, y, r, 0, Math.PI * 2);
+            slCtx.strokeStyle = it.isW ? '#38bdf8' : '#f0c050';
+            slCtx.lineWidth = 2;
+            slCtx.stroke();
+            slCtx.fillStyle = it.isW ? '#0284c7' : '#b45309';
+            slCtx.fillRect(x - 10, y + r - 8, 20, 11);
+            slCtx.fillStyle = '#fff';
+            slCtx.font = 'bold 8px sans-serif';
+            slCtx.textAlign = 'center';
+            slCtx.fillText(String(it.num), x, y + r + 0.5);
+          });
+
+          lastCrops = cropAllFromImage(loadedImg, cfg, 160);
+          const grid = document.getElementById('slPreviewGrid');
+          if (grid) {
+            grid.innerHTML = AVATAR_IDS.map((id) => `
+              <div class="flex flex-col items-center">
+                <img src="${lastCrops[id]}" class="w-11 h-11 rounded-full border border-[#f0c050] object-cover" />
+                <span class="text-[8px] text-[#b8a382] mt-0.5">${avatarMeta(id).label}</span>
+              </div>`).join('');
+          }
+          const dl = document.getElementById('slSingleDownloads');
+          if (dl) {
+            dl.innerHTML = AVATAR_IDS.map((id) => `<button data-dl="${id}" class="sl-dl-one bg-[#241a10] border border-[#543e21] rounded-lg py-1 text-[#f2dfb7] truncate px-1">${id}.png</button>`).join('');
+            dl.querySelectorAll('.sl-dl-one').forEach((btn) => {
+              btn.onclick = () => triggerDownload(lastCrops[btn.dataset.dl], `${btn.dataset.dl}.png`);
+            });
+          }
+        };
+
+        const triggerDownload = (dataUrl, filename) => {
+          try {
+            const a = document.createElement('a');
+            a.href = dataUrl; a.download = filename;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          } catch (e) {}
+        };
+
+        document.getElementById('slicerFileInput').onchange = (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              loadedImg = img;
+              document.getElementById('slicerWorkspace').classList.remove('hidden');
+              redraw();
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        };
+
+        const bindSlider = (id, key) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.oninput = () => { cfg[key] = parseFloat(el.value); redraw(); };
+        };
+        bindSlider('slX', 'xOffset'); bindSlider('slS', 'colSpread');
+        bindSlider('slW1', 'wRow1Y'); bindSlider('slW2', 'wRow2Y');
+        bindSlider('slM1', 'mRow1Y'); bindSlider('slM2', 'mRow2Y');
+        bindSlider('slR', 'radius');
+
+        document.getElementById('slResetBtn').onclick = () => {
+          Object.assign(cfg, DEFAULT_CROP);
+          document.getElementById('slX').value = cfg.xOffset;
+          document.getElementById('slS').value = cfg.colSpread;
+          document.getElementById('slW1').value = cfg.wRow1Y;
+          document.getElementById('slW2').value = cfg.wRow2Y;
+          document.getElementById('slM1').value = cfg.mRow1Y;
+          document.getElementById('slM2').value = cfg.mRow2Y;
+          document.getElementById('slR').value = cfg.radius;
+          redraw();
+        };
+
+        document.getElementById('slApplyBtn').onclick = async () => {
+          if (!loadedImg) return;
+          const fullCrops = cropAllFromImage(loadedImg, cfg, 180);
+          await saveAvatarsToStorage(fullCrops);
+          state.dismissedPosterBanner = true;
+          saveState();
+          updatePosterBannerVisibility();
+          refreshCurrentScreen();
+          haptic('success');
+          toast('هر ۲۰ آواتار واقعی با موفقیت در کل بازی اعمال شد! ✅');
+          closeModal();
+        };
+
+        document.getElementById('slDownloadAllBtn').onclick = () => {
+          if (!loadedImg) return;
+          toast('شروع دانلود تکی ۲۰ فایل PNG...');
+          AVATAR_IDS.forEach((id, i) => {
+            setTimeout(() => triggerDownload(lastCrops[id], `${id}.png`), i * 280);
+          });
+        };
+
+        document.getElementById('slClearCacheBtn').onclick = async () => {
+          await clearAvatarCache();
+          state.dismissedPosterBanner = false;
+          saveState();
+          toast('کش پوستر پاک شد.');
+          closeModal();
+        };
+      }
+
+      // =======================================================================
+      // 4. STARTER CITY GROUPS & TEAMS (100% Editable in Admin Panel)
+      // =======================================================================
+      const CITY_THEMES = {
+        emerald:  { label: 'زمردی',    bg: 'linear-gradient(135deg,#0c3d29 0%,#18774d 52%,#0a2c1e 100%)', border: '#4ade80' },
+        royal:    { label: 'لاجوردی',  bg: 'linear-gradient(135deg,#092244 0%,#165ea8 52%,#081c38 100%)', border: '#60a5fa' },
+        gold:     { label: 'طلایی',    bg: 'linear-gradient(135deg,#3d2909 0%,#9e6f14 52%,#2a1b05 100%)', border: '#f0c050' },
+        violet:   { label: 'بنفش',     bg: 'linear-gradient(135deg,#2a1242 0%,#6d28d9 52%,#1c0c2d 100%)', border: '#c084fc' },
+        teal:     { label: 'فیروزه‌ای', bg: 'linear-gradient(135deg,#083344 0%,#0e7490 52%,#05222d 100%)', border: '#22d3ee' },
+        ruby:     { label: 'یاقوتی',   bg: 'linear-gradient(135deg,#450a0a 0%,#991b1b 52%,#2b0606 100%)', border: '#f87171' },
+        bronze:   { label: 'برنزی',    bg: 'linear-gradient(135deg,#3a1f0d 0%,#9a5022 52%,#241207 100%)', border: '#fb923c' },
+      };
+
+      const DEFAULT_CITIES = [
+        { id: 'c_piranshahr', nameFa: 'پیرانشهر', nameKu: 'پیرانشار', region: 'روژهەڵات', theme: 'emerald', entry: 100, prize: 250, rounds: 3, minLevel: 1, status: 'active', desc: 'مهد مهمان‌نوازی و دامەبازان جوان زاگرس', score: 1240, wins: 84 },
+        { id: 'c_mahabad',    nameFa: 'مهاباد',   nameKu: 'مەهاباد',  region: 'روژهەڵات', theme: 'royal',   entry: 500, prize: 1200, rounds: 3, minLevel: 1, status: 'active', desc: 'پایتخت فرهنگی و رقابت‌های کلاسیک', score: 2150, wins: 132 },
+        { id: 'c_sanandaj',   nameFa: 'سنندج',    nameKu: 'سنە',      region: 'روژهەڵات', theme: 'gold',    entry: 2000, prize: 4500, rounds: 5, minLevel: 2, status: 'active', desc: 'دیوان‌خانه بزرگ استادان دامەی کوردی', score: 3420, wins: 210 },
+        { id: 'c_saqqez',     nameFa: 'سقز',      nameKu: 'سەقز',     region: 'روژهەڵات', theme: 'violet',  entry: 1000, prize: 2400, rounds: 5, minLevel: 1, status: 'active', desc: 'نبردهای سریع و تاکتیکی', score: 1860, wins: 112 },
+        { id: 'c_bukan',      nameFa: 'بوکان',    nameKu: 'بۆکان',    region: 'روژهەڵات', theme: 'teal',    entry: 300, prize: 750, rounds: 3, minLevel: 1, status: 'active', desc: 'گروه پرشور دامەی کوردی', score: 1520, wins: 96 },
+        { id: 'c_baneh',      nameFa: 'بانه',     nameKu: 'بانە',     region: 'روژهەڵات', theme: 'ruby',    entry: 1500, prize: 3500, rounds: 5, minLevel: 2, status: 'active', desc: 'رقابت کوهستانی با جوایز سنگین', score: 1790, wins: 105 },
+        { id: 'c_marivan',    nameFa: 'مریوان',   nameKu: 'مەریوان',  region: 'روژهەڵات', theme: 'teal',    entry: 800, prize: 1900, rounds: 3, minLevel: 1, status: 'active', desc: 'کنار دریاچه زرێبار، آرام و هوشمند', score: 1930, wins: 119 },
+        { id: 'c_sardasht',   nameFa: 'سردشت',    nameKu: 'سەردەشت',  region: 'روژهەڵات', theme: 'emerald', entry: 400, prize: 950, rounds: 3, minLevel: 1, status: 'active', desc: 'شهر جنگل‌های بلوط و شطرنج‌واران', score: 1120, wins: 70 },
+        { id: 'c_oshnavieh',  nameFa: 'اشنویه',   nameKu: 'شنۆ',      region: 'روژهەڵات', theme: 'bronze',  entry: 250, prize: 600, rounds: 3, minLevel: 1, status: 'active', desc: 'دوستانه و پرهیجان', score: 940, wins: 58 },
+        { id: 'c_kermanshah', nameFa: 'کرمانشاه', nameKu: 'کرماشان',  region: 'روژهەڵات', theme: 'ruby',    entry: 5000, prize: 11500, rounds: 7, minLevel: 3, status: 'active', desc: 'میراث بیستون و طاق‌بستان', score: 2890, wins: 174 },
+        { id: 'c_ilam',       nameFa: 'ایلام',    nameKu: 'ئیلام',    region: 'روژهەڵات', theme: 'gold',    entry: 1200, prize: 2800, rounds: 5, minLevel: 1, status: 'active', desc: 'عروس زاگرس و میزبانان دلیر', score: 1410, wins: 88 },
+        { id: 'c_erbil',      nameFa: 'اربیل',    nameKu: 'هەولێر',   region: 'باشوور',   theme: 'gold',    entry: 10000, prize: 23000, rounds: 7, minLevel: 3, status: 'vip', desc: 'قلعه کهن هەولێر، نبرد قهرمانان', score: 4100, wins: 245 },
+        { id: 'c_sulaymani',  nameFa: 'سلیمانیه', nameKu: 'سلێمانی',  region: 'باشوور',   theme: 'violet',  entry: 7500, prize: 17000, rounds: 7, minLevel: 2, status: 'active', desc: 'پایتخت فرهنگ و ادبیات باشوور', score: 3780, wins: 229 },
+        { id: 'c_diyarbakir', nameFa: 'دیاربکر',  nameKu: 'ئامەد',    region: 'باکوور',   theme: 'bronze',  entry: 15000, prize: 34000, rounds: 7, minLevel: 4, status: 'vip', desc: 'باروهای تاریخی ئامەد، ویژه اساتید', score: 3250, wins: 192 },
+      ];
+
+      const DEFAULT_TEAMS = [
+        { id: 't_piran_lions', cityId: 'c_piranshahr', nameFa: 'شیران پیرانشهر', nameKu: 'شێرانی پیرانشار', captain: 'کاوە', captainAvatar: 'man_5', color: '#22c55e', motto: 'بێ ترس و بە هێز', points: 620, wins: 42, maxMembers: 15, members: ['کاوە', 'ئاراس', 'شیلان'] },
+        { id: 't_zagros_eagles', cityId: 'c_mahabad', nameFa: 'هەڵۆی زاگرس', nameKu: 'هەڵۆی زاگرۆس', captain: 'ئەستێرە', captainAvatar: 'woman_1', color: '#60a5fa', motto: 'بەرزی و سەرکەوتن', points: 1120, wins: 71, maxMembers: 20, members: ['ئەستێرە', 'ڕێبین', 'ژینا'] },
+        { id: 't_awyer', cityId: 'c_sanandaj', nameFa: 'ئاویەر', nameKu: 'ئاویەر', captain: 'مام هێمن', captainAvatar: 'man_2', color: '#f0c050', motto: 'سەرکەوتن بۆ سنە', points: 1850, wins: 118, maxMembers: 20, members: ['مام هێمن', 'گوڵباخ', 'سۆران'] },
+        { id: 't_sairan', cityId: 'c_saqqez', nameFa: 'سەیران سقز', nameKu: 'سەیرانی سەقز', captain: 'شێرکۆ', captainAvatar: 'man_3', color: '#c084fc', motto: 'ئارامی و ژیری', points: 980, wins: 61, maxMembers: 15, members: ['شێرکۆ', 'پەریخان'] },
+        { id: 't_bukan_sp', cityId: 'c_bukan', nameFa: 'بوکان سپورت', nameKu: 'بۆکان سپۆرت', captain: 'بەرزان', captainAvatar: 'man_10', color: '#22d3ee', motto: 'هەمیشە لە لووتکە', points: 890, wins: 56, maxMembers: 15, members: ['بەرزان', 'ڕۆژدا'] },
+        { id: 't_kosalan', cityId: 'c_baneh', nameFa: 'کۆساڵان بانه', nameKu: 'کۆساڵان', captain: 'دایکە شیرین', captainAvatar: 'woman_2', color: '#f87171', motto: 'ئەزموون و حیکمەت', points: 910, wins: 54, maxMembers: 15, members: ['دایکە شیرین', 'هێرش'] },
+        { id: 't_shaho', cityId: 'c_marivan', nameFa: 'شاهۆ مریوان', nameKu: 'شاهۆ', captain: 'کاژین', captainAvatar: 'woman_6', color: '#14b8a6', motto: 'وەک زرێبار ڕوون و بەهێز', points: 1090, wins: 68, maxMembers: 15, members: ['کاژین', 'کاک حەسەن'] },
+        { id: 't_qandil', cityId: 'c_sardasht', nameFa: 'قەندیل سردشت', nameKu: 'قەندیل', captain: 'باپیرە ئەحمەد', captainAvatar: 'man_8', color: '#4ade80', motto: 'وەک چیا سەقامگیر', points: 740, wins: 47, maxMembers: 15, members: ['باپیرە ئەحمەد', 'گەلاوێژ'] },
+        { id: 't_erbil_castle', cityId: 'c_erbil', nameFa: 'قلعه اربیل', nameKu: 'قەڵای هەولێر', captain: 'نیشتمان', captainAvatar: 'woman_4', color: '#fbbf24', motto: 'شانازی مێژوو', points: 2350, wins: 141, maxMembers: 25, members: ['نیشتمان', 'هێرش', 'سۆران'] },
+        { id: 't_white_stone', cityId: 'c_sulaymani', nameFa: 'بەردی سپی', nameKu: 'بەردی سپی', captain: 'ڕێبین', captainAvatar: 'man_4', color: '#a855f7', motto: 'پایتەختی ڕۆشنبیری', points: 2140, wins: 129, maxMembers: 25, members: ['ڕێبین', 'ژینا', 'گوڵباخ'] },
+      ];
+
+      // =======================================================================
+      // 5. PERSISTENT STATE
+      // =======================================================================
+      const STATE_KEY = 'kurdish_dama_city_v3';
+      const defaultState = {
+        username: tgUser?.first_name ? String(tgUser.first_name).slice(0, 14) : 'ئاراس',
+        tgId: tgUser?.id ? String(tgUser.id) : '174714620',
+        coins: 2500, tickets: 5, trophies: 0, xp: 120,
+        selectedAvatar: 'man_1',
+        activeFrame: 'default', unlockedFrames: ['default'],
+        joinedCityId: 'c_piranshahr', joinedTeamId: 't_piran_lions',
+        vip: false, language: 'fa', dismissedPosterBanner: false,
+        loginStreak: 0, lastClaimDate: '', freeChestReadyAt: 0,
+        cities: structuredClone(DEFAULT_CITIES),
+        teams: structuredClone(DEFAULT_TEAMS),
+        admin: {
+          pin: '1234',
+          adminTgId: '',
+          gameName: 'دامەی کوردی',
+          supportHandle: '@KurdishDamaBot',
+          freeTeamSwitch: true,
+          teamBonusPct: 10,
+        },
+        stats: {
+          total: 0, wins: 0, losses: 0, draws: 0, damasMade: 0, fullWins: 0, streak: 0, bestStreak: 0,
+          byCity: {}, // cityId: { played, wins }
+        },
+        achievementsClaimed: [], missionsClaimed: [],
+        settings: { music: false, sfx: true, notifFree: true, notifStreak: true, notifMission: true, notifMiss: false, graphics: 'auto' },
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const p = JSON.parse(raw);
+          return {
+            ...structuredClone(defaultState),
+            ...p,
+            admin: { ...structuredClone(defaultState.admin), ...(p.admin || {}) },
+            stats: { ...structuredClone(defaultState.stats), ...(p.stats || {}) },
+            settings: { ...structuredClone(defaultState.settings), ...(p.settings || {}) },
+            cities: Array.isArray(p.cities) && p.cities.length ? p.cities : structuredClone(DEFAULT_CITIES),
+            teams: Array.isArray(p.teams) ? p.teams : structuredClone(DEFAULT_TEAMS),
+          };
+        } catch (e) { return structuredClone(defaultState); }
+      }
+
+      const state = loadState();
+      function saveState() { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {} }
+      const getCity = (id) => state.cities.find((c) => c.id === id) || state.cities[0];
+      const getTeam = (id) => state.teams.find((t) => t.id === id);
+
+      function getLevel(xp = state.xp) {
+        let level = 1, need = 250, rem = xp;
+        while (rem >= need) { rem -= need; level++; need = Math.round(need * 1.35); }
+        return { level, cur: rem, max: need, pct: Math.min(100, Math.round((rem / need) * 100)) };
+      }
+
+      // =======================================================================
+      // 6. WEB AUDIO SYNTH (Wood/Ceramic Clack + Sun Chord + Tanbur Loop)
+      // =======================================================================
+      let audioCtx = null, musicTimer = null;
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+      function sfxMove() {
+        if (!state.settings.sfx) return;
+        const c = ensureAudio(); if (!c) return; const t = c.currentTime;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(195, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.08);
+        g.gain.setValueAtTime(0.24, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.1);
+      }
+      function sfxCapture(combo = 1) {
+        if (!state.settings.sfx) return;
+        const c = ensureAudio(); if (!c) return; const t = c.currentTime;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(290 + combo * 35, t); o.frequency.exponentialRampToValueAtTime(92, t + 0.12);
+        g.gain.setValueAtTime(0.32, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.14);
+      }
+      function sfxChord(notes = [293.66, 369.99, 440, 587.33], dur = 0.55) {
+        if (!state.settings.sfx) return;
+        const c = ensureAudio(); if (!c) return; const t = c.currentTime;
+        notes.forEach((f, i) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(f, t + i * 0.06);
+          g.gain.setValueAtTime(0.001, t + i * 0.06);
+          g.gain.linearRampToValueAtTime(0.12, t + i * 0.06 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + dur);
+          o.connect(g); g.connect(c.destination); o.start(t + i * 0.06); o.stop(t + i * 0.06 + dur + 0.05);
+        });
+      }
+      function updateMusic() {
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (!state.settings.music) return;
+        const scale = [196, 220, 261.63, 293.66, 329.63, 392];
+        let idx = 0;
+        musicTimer = setInterval(() => {
+          if (!state.settings.music) return;
+          const c = ensureAudio(); if (!c) return; const t = c.currentTime;
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(scale[(idx++ * 2) % scale.length], t);
+          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.035, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + 0.85);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.9);
+        }, 760);
+      }
+
+      // =======================================================================
+      // 7. ACHIEVEMENTS & NAVIGATION
+      // =======================================================================
+      const ACHIEVEMENTS = [
+        { id: 'a_win1', title: 'اولین پیروزی', icon: '🌟', desc: '۱ پیروزی ثبت کن', max: 1, reward: 300, val: () => state.stats.wins },
+        { id: 'a_win25', title: 'پیروز میدان', icon: '🏅', desc: 'کسب ۲۵ پیروزی', max: 25, reward: 1500, val: () => state.stats.wins },
+        { id: 'a_dama10', title: 'آغاساز', icon: '☀️', desc: '۱۰ دار را آغا کن', max: 10, reward: 1000, val: () => state.stats.damasMade },
+        { id: 'a_streak5', title: 'شکست‌ناپذیر', icon: '🔥', desc: '۵ برد پیاپی', max: 5, reward: 2000, frame: 'sun', val: () => state.stats.bestStreak },
+        { id: 'a_total15', title: 'استاد دار', icon: '🏔️', desc: '۱۵ دست بازی انجام بده', max: 15, reward: 750, val: () => state.stats.total },
+      ];
+
+      let currentScreen = 'home', selectedCityId = null, adminUnlocked = false, adminTab = 'cities';
+
+      function showScreen(name) {
+        currentScreen = name;
+        document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+        document.getElementById(`screen-${name}`)?.classList.add('active');
+        haptic('light');
+        refreshCurrentScreen();
+      }
+
+      function refreshCurrentScreen() {
+        if (currentScreen === 'home') refreshHome();
+        if (currentScreen === 'cities') refreshCities();
+        if (currentScreen === 'city-detail') refreshCityDetail();
+        if (currentScreen === 'profile') refreshProfile();
+        if (currentScreen === 'leaderboard') refreshLeaderboard();
+        if (currentScreen === 'achievements') refreshAchievements();
+        if (currentScreen === 'shop') refreshShop();
+        if (currentScreen === 'settings') refreshSettings();
+        if (currentScreen === 'admin') refreshAdmin();
+        if (currentScreen === 'game') setTimeout(() => { resizeBoard(); drawBoard(); }, 30);
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((b) => (b.onclick = () => showScreen(b.dataset.nav)));
+      document.querySelectorAll('[data-back]').forEach((b) => (b.onclick = () => showScreen(b.dataset.back)));
+
+      const modalOverlay = document.getElementById('modalOverlay');
+      function openModal(title, html) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = html;
+        modalOverlay.classList.remove('hidden'); modalOverlay.classList.add('flex');
+      }
+      function closeModal() { modalOverlay.classList.add('hidden'); modalOverlay.classList.remove('flex'); }
+      document.getElementById('modalCloseBtn').onclick = closeModal;
+      modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+      // =======================================================================
+      // 8. HOME SCREEN
+      // =======================================================================
+      function refreshHome() {
+        const lvl = getLevel();
+        document.getElementById('homeAvatarSlot').innerHTML = renderAvatar(state.selectedAvatar, 40, null, lvl.level);
+        document.getElementById('homePlayerName').textContent = state.username;
+        document.getElementById('homeTrophies').textContent = fmt(state.trophies);
+        document.getElementById('homeCoins').textContent = fmt(state.coins);
+        document.getElementById('homeTickets').textContent = fmt(state.tickets);
+        const activeCities = state.cities.filter((c) => c.status !== 'disabled').length;
+        document.getElementById('homeCitiesLive').textContent = `${toFa(activeCities)} شهر • ${toFa(state.teams.length)} تیم فعال`;
+        document.getElementById('homeCityBadgeCount').textContent = `${toFa(activeCities)} شهر`;
+        document.getElementById('dailyDot').classList.toggle('hidden', state.lastClaimDate === new Date().toDateString());
+        updatePosterBannerVisibility();
+        applyLang();
+      }
+
+      document.getElementById('homePlayerCard').onclick = () => showScreen('profile');
+      document.getElementById('homeAdminBtn').onclick = () => openAdminGate();
+      document.getElementById('homeCoinsPill').onclick = () => { shopTab = 'coins'; showScreen('shop'); };
+      document.getElementById('homeTicketsPill').onclick = () => { shopTab = 'tickets'; showScreen('shop'); };
+      document.getElementById('modeCities').onclick = () => showScreen('cities');
+      document.getElementById('modeLeague').onclick = () => { lbMode = 'cities'; showScreen('leaderboard'); };
+      document.getElementById('btnHomeAch').onclick = () => showScreen('achievements');
+      document.getElementById('btnFloatGift').onclick = () => { shopTab = 'coins'; showScreen('shop'); };
+      document.getElementById('bannerOpenSlicer').onclick = openPosterSlicerModal;
+      document.getElementById('bannerDismiss').onclick = () => { state.dismissedPosterBanner = true; saveState(); updatePosterBannerVisibility(); };
+      document.getElementById('btnLangQuick').onclick = () => {
+        state.language = state.language === 'fa' ? 'ckb' : 'fa';
+        saveState(); applyLang();
+        toast(state.language === 'ckb' ? 'زمان گۆڕدرا بۆ کوردی سۆرانی' : 'زبان به فارسی تغییر کرد');
+      };
+
+      document.getElementById('modeTraining').onclick = () => {
+        openModal('بازی تمرینی | یاری مەشق', `
+          <div class="space-y-2.5">
+            <button data-d="easy" class="tr-pick w-full dama-card rounded-2xl p-3 flex justify-between"><span class="font-extrabold text-emerald-400">آسان (شروع)</span><span class="text-[#f0c050]">+۳۰ سکه</span></button>
+            <button data-d="medium" class="tr-pick w-full dama-card rounded-2xl p-3 flex justify-between"><span class="font-extrabold text-sky-400">متوسط (چالش‌برانگیز)</span><span class="text-[#f0c050]">+۶۰ سکه</span></button>
+            <button data-d="advanced" class="tr-pick w-full dama-card dama-card-active rounded-2xl p-3 flex justify-between"><span class="font-extrabold text-[#ffe28a]">حرفه‌ای (مامۆستا)</span><span class="text-[#f0c050]">+۱۲۰ سکه</span></button>
+          </div>
+        `);
+        document.querySelectorAll('.tr-pick').forEach((b) => {
+          b.onclick = () => {
+            closeModal();
+            const d = b.dataset.d;
+            const oppAv = d === 'easy' ? 'man_10' : d === 'medium' ? 'woman_6' : 'man_2';
+            startMatch({
+              mode: 'training', diff: d, oppName: d === 'advanced' ? 'مامۆستای دامە' : 'حریف تمرینی',
+              oppAvatar: oppAv, cityId: state.joinedCityId, teamId: state.joinedTeamId,
+              stake: 0, prize: d === 'advanced' ? 120 : d === 'medium' ? 60 : 30, label: 'تمرینی'
+            });
+          };
+        });
+      };
+
+      document.getElementById('modeFriends').onclick = () => {
+        openModal('بازی با دوستان', `
+          <div class="space-y-2.5">
+            <button id="fp2p" class="w-full gold-btn rounded-xl py-2.5 font-black">دو نفره حضوری روی یک گوشی</button>
+            <button id="finvite" class="w-full dama-card rounded-xl py-2.5 font-bold text-emerald-300">اشتراک‌گذاری لینک دعوت تلگرام</button>
+          </div>
+        `);
+        document.getElementById('fp2p').onclick = () => {
+          closeModal();
+          startMatch({ mode: '2p', diff: 'easy', oppName: 'بازیکن دوم', oppAvatar: 'woman_1', cityId: state.joinedCityId, stake: 0, prize: 0, label: 'دو نفره' });
+        };
+        document.getElementById('finvite').onclick = () => {
+          const txt = 'بیا با هم دامەی کوردی بازی کنیم! ☀️';
+          copyText(`${txt}\n${location.href}`);
+          closeModal(); toast('لینک دعوت کپی شد!');
+        };
+      };
+
+      document.getElementById('btnDailyBonus').onclick = () => {
+        const today = new Date().toDateString();
+        const claimed = state.lastClaimDate === today;
+        const rewards = [100, 150, 200, 300, 450, 650, 1000];
+        openModal('جایزه ورود روزانه', `
+          <div class="space-y-3">
+            <div class="grid grid-cols-4 gap-1.5">
+              ${rewards.map((r, i) => `<div class="dama-card ${i === state.loginStreak && !claimed ? 'dama-card-active' : ''} rounded-xl p-2 text-center ${i < state.loginStreak ? 'opacity-45' : ''}">
+                <div class="text-[9.5px] text-[#cbb591]">روز ${toFa(i + 1)}</div><div class="text-[15px]">${i < state.loginStreak ? '✅' : '🪙'}</div>
+                <div class="text-[10.5px] font-black text-[#ffe28a]">${fmt(r * (state.vip ? 2 : 1))}</div></div>`).join('')}
+            </div>
+            <button id="claimDayBtn" ${claimed ? 'disabled' : ''} class="w-full gold-btn rounded-xl py-2.5 font-black">${claimed ? 'امروز دریافت شده' : 'دریافت جایزه امروز'}</button>
+          </div>
+        `);
+        document.getElementById('claimDayBtn').onclick = () => {
+          if (state.lastClaimDate === today) return;
+          const gain = rewards[state.loginStreak % 7] * (state.vip ? 2 : 1);
+          state.coins += gain; state.lastClaimDate = today; state.loginStreak = (state.loginStreak + 1) % 7;
+          saveState(); sfxChord(); haptic('success'); toast(`+${fmt(gain)} سکه دریافت شد!`); closeModal(); refreshHome();
+        };
+      };
+
+      document.getElementById('btnMissions').onclick = () => {
+        openModal('ماموریت‌های فعال', `<div class="space-y-2">
+          <div class="dama-card rounded-xl p-3 flex justify-between"><span>۳ دست بازی انجام بده</span><span class="text-[#ffe28a] font-black">${fmt(state.stats.total)}/۳</span></div>
+          <div class="dama-card rounded-xl p-3 flex justify-between"><span>۱ پیروزی ثبت کن</span><span class="text-[#ffe28a] font-black">${fmt(state.stats.wins)}/۱</span></div>
+          <div class="dama-card rounded-xl p-3 flex justify-between"><span>۱ بار دارت را آغا کن</span><span class="text-[#ffe28a] font-black">${fmt(state.stats.damasMade)}/۱</span></div>
+        </div>`);
+      };
+
+      // =======================================================================
+      // 9. CITY GROUPS & CITY DETAIL SCREENS
+      // =======================================================================
+      let activeRegion = 'همه';
+      document.getElementById('citiesAdminQuick').onclick = () => openAdminGate('cities');
+      document.getElementById('cityDetailAddTeam').onclick = () => openAdminGate('teams');
+      document.getElementById('citySearchInput').oninput = () => refreshCities();
+
+      function refreshCities() {
+        const regions = ['همه', ...new Set(state.cities.map((c) => c.region).filter(Boolean))];
+        if (!regions.includes(activeRegion)) activeRegion = 'همه';
+        document.getElementById('regionFilterBar').innerHTML = regions.map((r) => `
+          <button data-reg="${r}" class="reg-pill shrink-0 rounded-full px-3 py-1 text-[11px] font-extrabold ${activeRegion === r ? 'gold-btn' : 'dama-card text-[#cbb591]'}">${r}</button>
+        `).join('');
+        document.querySelectorAll('.reg-pill').forEach((b) => {
+          b.onclick = () => { activeRegion = b.dataset.reg; refreshCities(); };
+        });
+
+        const q = (document.getElementById('citySearchInput').value || '').trim().toLowerCase();
+        const filtered = state.cities.filter((c) => {
+          if (c.status === 'disabled') return false;
+          if (activeRegion !== 'همه' && c.region !== activeRegion) return false;
+          if (q && !`${c.nameFa} ${c.nameKu} ${c.region}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('cityListContainer').innerHTML = filtered.length ? filtered.map((c) => {
+          const th = CITY_THEMES[c.theme] || CITY_THEMES.emerald;
+          const tCount = state.teams.filter((t) => t.cityId === c.id).length;
+          return `
+            <button data-cid="${c.id}" type="button" class="city-card w-full rounded-2xl p-3.5 text-right border-2 shadow-xl active:scale-[0.985] transition relative overflow-hidden"
+              style="background:${th.bg};border-color:${th.border}99;">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="bg-black/45 text-[9.5px] font-extrabold text-white px-2 py-0.5 rounded-full">${c.region}</span>
+                  ${c.status === 'vip' ? `<span class="bg-[#f0c050] text-[#241605] text-[9.5px] font-black px-2 py-0.5 rounded-full">VIP</span>` : ''}
+                </div>
+                <span class="bg-black/45 text-[10px] font-extrabold text-[#ffe28a] px-2 py-0.5 rounded-full">${toFa(c.rounds)} دست • ${toFa(tCount)} تیم</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-14 h-14 rounded-full bg-black/35 border-2 border-white/60 flex flex-col items-center justify-center shrink-0">
+                  <span class="text-[8.5px] text-white/80">ورودی</span>
+                  <span class="text-[12px] font-black text-white">${fmt(c.entry)}</span>
+                </div>
+                <div class="text-center min-w-0 flex-1">
+                  <div class="text-[20px] font-black text-white drop-shadow truncate">${c.nameFa}</div>
+                  <div class="text-[11px] font-bold text-white/85 truncate">${c.nameKu}</div>
+                </div>
+                <div class="w-14 h-14 rounded-full bg-black/35 border-2 border-[#ffe28a] flex flex-col items-center justify-center shrink-0">
+                  <span class="text-[8.5px] text-[#ffe28a]">جایزه</span>
+                  <span class="text-[12px] font-black text-[#ffe28a]">${fmt(c.prize)}</span>
+                </div>
+              </div>
+            </button>`;
+        }).join('') : `<div class="dama-card rounded-2xl p-6 text-center text-[#cbb591]">شهری با این جستجو یافت نشد.</div>`;
+
+        document.querySelectorAll('.city-card').forEach((b) => {
+          b.onclick = () => { selectedCityId = b.dataset.cid; showScreen('city-detail'); };
+        });
+      }
+
+      function refreshCityDetail() {
+        const c = getCity(selectedCityId);
+        if (!c) return showScreen('cities');
+        const th = CITY_THEMES[c.theme] || CITY_THEMES.emerald;
+        const teams = state.teams.filter((t) => t.cityId === c.id);
+        document.getElementById('cityDetailTitle').textContent = `${c.nameFa} | ${c.nameKu}`;
+
+        document.getElementById('cityDetailBody').innerHTML = `
+          <div class="rounded-2xl p-4 border-2 shadow-xl space-y-2.5 text-center" style="background:${th.bg};border-color:${th.border};">
+            <div class="text-[24px] font-black text-white">${c.nameFa}</div>
+            <div class="text-[12px] text-white/90">${c.desc || ''}</div>
+            <div class="grid grid-cols-3 gap-2 pt-1 text-[11px] font-black">
+              <div class="bg-black/35 rounded-xl py-1.5">ورودی: ${fmt(c.entry)} 🪙</div>
+              <div class="bg-black/35 rounded-xl py-1.5 text-[#ffe28a]">جایزه: ${fmt(c.prize)} 🪙</div>
+              <div class="bg-black/35 rounded-xl py-1.5">امتیاز: ${fmt(c.score)}</div>
+            </div>
+            <button id="playCityBtn" class="w-full gold-btn rounded-xl py-2.5 font-black text-[13px] mt-1">⚔️ شروع بازی به نام ${c.nameFa}</button>
+          </div>
+
+          <div class="flex items-center justify-between px-1">
+            <span class="font-black text-[13.5px] text-[#ffe28a]">تیم‌های شهر ${c.nameFa} (${toFa(teams.length)})</span>
+          </div>
+
+          <div class="space-y-2.5">
+            ${teams.length ? teams.map((t) => {
+              const joined = state.joinedTeamId === t.id;
+              return `
+                <div class="dama-card ${joined ? 'dama-card-active' : ''} rounded-2xl p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      ${renderAvatar(t.captainAvatar, 46, joined ? 'sun' : 'default')}
+                      <div class="min-w-0">
+                        <div class="font-black text-[13.5px] text-white truncate flex items-center gap-1.5">
+                          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${t.color || '#f0c050'}"></span>
+                          ${t.nameFa}
+                        </div>
+                        <div class="text-[10.5px] text-[#cbb591] truncate">کاپیتان: ${t.captain} • ${toFa(t.members?.length || 1)}/${toFa(t.maxMembers || 15)} عضو</div>
+                      </div>
+                    </div>
+                    <div class="text-left shrink-0">
+                      <div class="text-[12.5px] font-black text-[#ffe28a]">${fmt(t.points)}</div>
+                      <div class="text-[9.5px] text-[#b8a382]">امتیاز</div>
+                    </div>
+                  </div>
+                  ${t.motto ? `<div class="text-[10.5px] text-[#d9c4a0] italic">«${t.motto}»</div>` : ''}
+                  <div class="grid grid-cols-2 gap-2">
+                    <button data-join="${t.id}" class="join-team-btn rounded-xl py-1.5 text-[11.5px] font-black ${joined ? 'bg-emerald-600/30 border border-emerald-400 text-emerald-300' : 'gold-btn'}">${joined ? 'تیم فعلی شما ✅' : 'پیوستن به تیم'}</button>
+                    <button data-duel="${t.id}" class="duel-team-btn dama-card rounded-xl py-1.5 text-[11.5px] font-bold text-[#ffe28a]">چالش سریع تیمی</button>
+                  </div>
+                </div>`;
+            }).join('') : `<div class="dama-card rounded-2xl p-4 text-center text-[#b8a382] text-[12px]">هنوز تیمی در این شهر ثبت نشده. از پنل مدیریت اضافه کنید.</div>`}
+          </div>
+        `;
+
+        document.getElementById('playCityBtn').onclick = () => launchCityMatch(c, getTeam(state.joinedTeamId));
+        document.querySelectorAll('.join-team-btn').forEach((b) => {
+          b.onclick = () => {
+            state.joinedTeamId = b.dataset.join;
+            state.joinedCityId = c.id;
+            saveState(); haptic('success');
+            toast(`به تیم «${getTeam(b.dataset.join)?.nameFa}» پیوستید!`);
+            refreshCityDetail();
+          };
+        });
+        document.querySelectorAll('.duel-team-btn').forEach((b) => {
+          b.onclick = () => launchCityMatch(c, getTeam(b.dataset.duel));
+        });
+      }
+
+      function launchCityMatch(city, team) {
+        if (state.coins < city.entry) {
+          toast(`سکه کافی نیست! نیاز به ${fmt(city.entry)} سکه`);
+          shopTab = 'coins'; showScreen('shop'); return;
+        }
+        state.coins -= city.entry; saveState();
+        const diff = city.entry >= 5000 ? 'advanced' : city.entry >= 800 ? 'medium' : 'easy';
+        const oppAv = AVATAR_IDS[Math.floor(Math.random() * AVATAR_IDS.length)];
+        startMatch({
+          mode: 'city', diff, cityId: city.id, teamId: team?.id || state.joinedTeamId,
+          oppAvatar: oppAv, oppName: `قهرمان ${city.nameFa}`,
+          stake: city.entry, prize: city.prize, label: city.nameFa,
+        });
+      }
+
+      // =======================================================================
+      // 10. PROFILE & AVATAR PICKER
+      // =======================================================================
+      let profileTab = 'overall';
+      function openAvatarPicker() {
+        let tab = 'woman';
+        const render = () => {
+          const list = AVATAR_IDS.filter((id) => id.startsWith(tab));
+          openModal('انتخاب آواتار کوردی (۲۰ چهره واقعی)', `
+            <div class="space-y-3">
+              <button id="apOpenSlicer" class="w-full gold-btn rounded-xl py-2 text-[11.5px] font-black">🖼️ بارگذاری پوستر اصلی آواتارها (برش خودکار هر ۲۰ چهره)</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="apTabW" class="py-1.5 rounded-xl font-extrabold text-[12px] ${tab === 'woman' ? 'gold-btn' : 'dama-card text-[#cbb591]'}">بانوان کورد (۱۰)</button>
+                <button id="apTabM" class="py-1.5 rounded-xl font-extrabold text-[12px] ${tab === 'man' ? 'gold-btn' : 'dama-card text-[#cbb591]'}">مردان کورد (۱۰)</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                ${list.map((id) => {
+                  const sel = state.selectedAvatar === id;
+                  return `<button data-av="${id}" class="pick-av dama-card ${sel ? 'dama-card-active' : ''} rounded-2xl p-2 flex flex-col items-center gap-1">
+                    ${renderAvatar(id, 62, sel ? 'sun' : 'default')}
+                    <span class="text-[11.5px] font-extrabold text-white">${avatarMeta(id).label}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+          `);
+          document.getElementById('apOpenSlicer').onclick = openPosterSlicerModal;
+          document.getElementById('apTabW').onclick = () => { tab = 'woman'; render(); };
+          document.getElementById('apTabM').onclick = () => { tab = 'man'; render(); };
+          document.querySelectorAll('.pick-av').forEach((b) => {
+            b.onclick = () => {
+              state.selectedAvatar = b.dataset.av; saveState(); haptic('success');
+              toast(`${avatarMeta(b.dataset.av).label} انتخاب شد!`); closeModal(); refreshCurrentScreen();
+            };
+          });
+        };
+        render();
+      }
+
+      function refreshProfile() {
+        const lvl = getLevel();
+        const myCity = getCity(state.joinedCityId);
+        const myTeam = getTeam(state.joinedTeamId);
+        const cityRows = Object.entries(state.stats.byCity || {}).map(([cid, st]) => {
+          const ct = getCity(cid);
+          return `<div class="dama-card rounded-xl p-2.5 flex justify-between text-[12px]"><span>${ct?.nameFa || cid}</span><span class="font-bold text-emerald-400">${fmt(st.wins)} برد / ${fmt(st.played)} بازی</span></div>`;
+        }).join('') || `<div class="dama-card rounded-xl p-3 text-center text-[#b8a382] text-[12px]">هنوز مسابقه‌ای در شهرها ثبت نشده.</div>`;
+
+        document.getElementById('profileBody').innerHTML = `
+          <div class="dama-card dama-card-active rounded-2xl p-3 flex items-center gap-3">
+            <button id="profAvBtn" type="button" class="relative shrink-0">${renderAvatar(state.selectedAvatar, 64, null, lvl.level)}<span class="absolute -bottom-1 -left-1 w-6 h-6 rounded-full gold-btn flex items-center justify-center text-[11px]">✏️</span></button>
+            <div class="min-w-0 flex-1 leading-tight">
+              <div class="text-[16px] font-black text-white truncate">${state.username}</div>
+              <div class="text-[10.5px] font-mono text-[#b8a382]">ID ${state.tgId}</div>
+              <div class="flex flex-wrap gap-1.5 mt-1.5">
+                <span class="text-[10px] font-bold bg-[#f0c050]/15 border border-[#f0c050]/40 text-[#ffe28a] rounded-full px-2 py-0.5">🏙️ ${myCity?.nameFa || '-'}</span>
+                <span class="text-[10px] font-bold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 rounded-full px-2 py-0.5">🛡️ ${myTeam?.nameFa || 'بدون تیم'}</span>
+              </div>
+            </div>
+          </div>
+          <div class="dama-card rounded-2xl p-3 space-y-1.5">
+            <div class="flex justify-between text-[12px] font-extrabold"><span class="text-[#ffe28a]">⭐ سطح ${toFa(lvl.level)}</span><span class="text-[#cbb591]">${fmt(lvl.cur)} / ${fmt(lvl.max)} XP</span></div>
+            <div class="w-full h-2.5 rounded-full bg-[#120d08] overflow-hidden"><div class="h-full rounded-full" style="width:${lvl.pct}%;background:linear-gradient(90deg,#c9932c,#ffe28a)"></div></div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-pt="overall" class="pt-btn rounded-xl py-2 text-[11.5px] font-extrabold ${profileTab === 'overall' ? 'gold-btn' : 'dama-card text-[#cbb591]'}">آمار کلی</button>
+            <button data-pt="cities" class="pt-btn rounded-xl py-2 text-[10.5px] font-extrabold ${profileTab === 'cities' ? 'gold-btn' : 'dama-card text-[#cbb591]'}">آمار شهرها و تیم</button>
+            <button data-pt="medals" class="pt-btn rounded-xl py-2 text-[11.5px] font-extrabold ${profileTab === 'medals' ? 'gold-btn' : 'dama-card text-[#cbb591]'}">مدال‌ها</button>
+          </div>
+          ${profileTab === 'overall' ? `
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="dama-card rounded-2xl p-3"><div class="text-[24px] font-black text-white">${fmt(state.stats.total)}</div><div class="text-[11px] text-[#b8a382]">کل بازی‌ها</div></div>
+              <div class="dama-card rounded-2xl p-3"><div class="text-[24px] font-black text-emerald-400">${fmt(state.stats.wins)}</div><div class="text-[11px] text-[#b8a382]">بردها</div></div>
+              <div class="dama-card rounded-2xl p-3"><div class="text-[24px] font-black text-rose-400">${fmt(state.stats.losses)}</div><div class="text-[11px] text-[#b8a382]">باخت‌ها</div></div>
+              <div class="dama-card rounded-2xl p-3"><div class="text-[24px] font-black text-[#ffe28a]">${fmt(state.stats.damasMade)}</div><div class="text-[11px] text-[#b8a382]">آغاهای ساخته‌شده</div></div>
+            </div>
+          ` : profileTab === 'cities' ? `<div class="space-y-2">${cityRows}</div>` : `
+            <div class="dama-card rounded-2xl p-3 flex justify-between items-center"><span>قاب خورشید ۲۱ پرتو (خۆر)</span><span class="text-[11px] font-bold text-[#ffe28a]">${state.unlockedFrames.includes('sun') ? 'باز شده ✅' : 'قفل'}</span></div>
+          `}
+        `;
+        document.getElementById('profAvBtn').onclick = openAvatarPicker;
+        document.querySelectorAll('.pt-btn').forEach((b) => (b.onclick = () => { profileTab = b.dataset.pt; refreshProfile(); }));
+      }
+
+      // =======================================================================
+      // 11. LEADERBOARD (PLAYERS / TEAMS / CITIES)
+      // =======================================================================
+      let lbMode = 'players', lbSub = 'all';
+      function refreshLeaderboard() {
+        document.querySelectorAll('.lbmode-btn').forEach((b) => {
+          b.className = b.dataset.lbmode === lbMode ? 'lbmode-btn gold-btn rounded-xl py-1.5 text-[12px] font-extrabold' : 'lbmode-btn dama-card rounded-xl py-1.5 text-[12px] font-bold text-[#cbb591]';
+        });
+        document.getElementById('lbSubTabs').classList.toggle('hidden', lbMode !== 'players');
+        document.querySelectorAll('.lbsub-btn').forEach((b) => {
+          b.className = b.dataset.lbsub === lbSub ? 'lbsub-btn gold-btn rounded-lg py-1 text-[10.5px] font-extrabold' : 'lbsub-btn dama-card rounded-lg py-1 text-[10.5px] font-bold text-[#cbb591]';
+        });
+
+        let items = [];
+        if (lbMode === 'players') {
+          const mult = lbSub === 'daily' ? 0.12 : lbSub === 'weekly' ? 0.45 : 1;
+          items = [
+            { av: 'man_2', title: 'مام هێمن', sub: 'سنندج', score: Math.round(3091 * mult) },
+            { av: 'woman_1', title: 'ئەستێرە', sub: 'مهاباد', score: Math.round(2595 * mult) },
+            { av: 'man_4', title: 'ڕێبین', sub: 'سلیمانیه', score: Math.round(2593 * mult) },
+            { av: 'woman_4', title: 'نیشتمان', sub: 'اربیل', score: Math.round(2209 * mult) },
+            { av: 'man_3', title: 'شێرکۆ', sub: 'سقز', score: Math.round(1985 * mult) },
+            { av: 'woman_7', title: 'پەریخان', sub: 'سنندج', score: Math.round(1939 * mult) },
+            { av: 'man_8', title: 'باپیرە ئەحمەد', sub: 'سردشت', score: Math.round(1923 * mult) },
+          ];
+        } else if (lbMode === 'teams') {
+          items = [...state.teams].sort((a, b) => b.points - a.points).map((t) => ({
+            av: t.captainAvatar, title: t.nameFa, sub: getCity(t.cityId)?.nameFa || '', score: t.points,
+          }));
+        } else {
+          items = [...state.cities].sort((a, b) => b.score - a.score).map((c) => ({
+            av: null, title: c.nameFa, sub: c.region, score: c.score,
+          }));
+        }
+
+        const p0 = items[0] || { title: '-', score: 0 }, p1 = items[1] || { title: '-', score: 0 }, p2 = items[2] || { title: '-', score: 0 };
+        document.getElementById('lbPodium').innerHTML = `
+          <div class="flex items-end justify-center gap-2">
+            <div class="flex flex-col items-center w-[30%] relative"><div class="spotlight"></div>
+              <div class="relative z-10">${p1.av ? renderAvatar(p1.av, 48, 'default') : '<div class="w-12 h-12 rounded-full bg-[#3a3f47] border-2 border-white flex items-center justify-center text-[20px]">🥈</div>'}</div>
+              <div class="text-[10.5px] font-bold truncate max-w-full mt-1">${p1.title}</div>
+              <div class="w-full h-[52px] rounded-t-xl flex items-center justify-center font-black text-[11px] text-[#1a1e24]" style="background:linear-gradient(180deg,#e5e7eb,#9ca3af)">${fmt(p1.score)}</div>
+            </div>
+            <div class="flex flex-col items-center w-[36%] relative"><div class="spotlight"></div>
+              <div class="relative z-10">${p0.av ? renderAvatar(p0.av, 58, 'sun') : '<div class="w-14 h-14 rounded-full bg-[#4e340a] border-2 border-[#ffe28a] flex items-center justify-center text-[24px]">👑</div>'}</div>
+              <div class="text-[11.5px] font-black text-[#ffe28a] truncate max-w-full mt-1">${p0.title}</div>
+              <div class="w-full h-[70px] rounded-t-xl flex items-center justify-center font-black text-[12px] text-[#241605]" style="background:linear-gradient(180deg,#ffe89e,#c9932c)">${fmt(p0.score)}</div>
+            </div>
+            <div class="flex flex-col items-center w-[30%] relative"><div class="spotlight"></div>
+              <div class="relative z-10">${p2.av ? renderAvatar(p2.av, 46, 'default') : '<div class="w-11 h-11 rounded-full bg-[#4f2c12] border-2 border-[#fdba74] flex items-center justify-center text-[19px]">🥉</div>'}</div>
+              <div class="text-[10.5px] font-bold truncate max-w-full mt-1">${p2.title}</div>
+              <div class="w-full h-[44px] rounded-t-xl flex items-center justify-center font-black text-[10.5px] text-[#261205]" style="background:linear-gradient(180deg,#fdba74,#9a3412)">${fmt(p2.score)}</div>
+            </div>
+          </div>`;
+
+        document.getElementById('lbRows').innerHTML = items.slice(3).map((it, i) => `
+          <div class="dama-card rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-[#2e2316] text-[#ffe28a] text-[11px] font-black flex items-center justify-center shrink-0">${toFa(i + 4)}</span>
+              ${it.av ? renderAvatar(it.av, 34, 'default') : `<span class="text-[18px]">🏙️</span>`}
+              <div class="min-w-0"><div class="font-bold text-[12px] text-white truncate">${it.title}</div><div class="text-[9.5px] text-[#b8a382]">${it.sub}</div></div>
+            </div>
+            <span class="text-[12px] font-black text-[#ffe28a]">🏆 ${fmt(it.score)}</span>
+          </div>`).join('');
+
+        document.getElementById('lbStickySelf').innerHTML = `
+          <div class="dama-card dama-card-active rounded-2xl px-3 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-2">${renderAvatar(state.selectedAvatar, 34, null)}<span class="font-black text-[12.5px] text-[#ffe28a]">${state.username} (شما)</span></div>
+            <span class="font-black text-[12px] text-[#ffe28a]">🏆 ${fmt(state.trophies)}</span>
+          </div>`;
+      }
+      document.querySelectorAll('.lbmode-btn').forEach((b) => (b.onclick = () => { lbMode = b.dataset.lbmode; refreshLeaderboard(); }));
+      document.querySelectorAll('.lbsub-btn').forEach((b) => (b.onclick = () => { lbSub = b.dataset.lbsub; refreshLeaderboard(); }));
+
+      // =======================================================================
+      // 12. ACHIEVEMENTS, SHOP & SETTINGS
+      // =======================================================================
+      function refreshAchievements() {
+        document.getElementById('achCounter').textContent = `${toFa(state.achievementsClaimed.length)} / ${toFa(ACHIEVEMENTS.length)}`;
+        document.getElementById('achievementsList').innerHTML = ACHIEVEMENTS.map((a) => {
+          const cur = Math.min(a.max, a.val()), pct = Math.round((cur / a.max) * 100);
+          const cl = state.achievementsClaimed.includes(a.id), ready = cur >= a.max && !cl;
+          return `<div class="dama-card ${ready ? 'dama-card-active' : ''} rounded-2xl p-3 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-[#120d08] border-2 border-[#755526] flex items-center justify-center text-[20px]">${a.icon}</div>
+            <div class="flex-1 space-y-1">
+              <div class="flex justify-between font-black text-[12.5px]"><span>${a.title}</span><span class="text-[#ffe28a]">+${fmt(a.reward)} 🪙</span></div>
+              <div class="w-full h-2 rounded-full bg-[#120d08] overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:#f0c050"></div></div>
+              ${ready ? `<button data-ach="${a.id}" class="cl-ach gold-btn rounded-lg px-3 py-1 text-[10.5px] font-black">دریافت جایزه</button>` : `<div class="text-[10px] text-[#9e8766]">${cl ? 'دریافت شده ✅' : `${fmt(cur)} / ${fmt(a.max)}`}</div>`}
+            </div></div>`;
+        }).join('');
+        document.querySelectorAll('.cl-ach').forEach((b) => (b.onclick = () => {
+          const a = ACHIEVEMENTS.find((x) => x.id === b.dataset.ach);
+          state.achievementsClaimed.push(a.id); state.coins += a.reward;
+          if (a.frame && !state.unlockedFrames.includes(a.frame)) { state.unlockedFrames.push(a.frame); state.activeFrame = a.frame; }
+          saveState(); sfxChord(); toast(`+${fmt(a.reward)} سکه جایزه!`); refreshAchievements();
+        }));
+      }
+
+      let shopTab = 'coins';
+      function refreshShop() {
+        document.getElementById('shopCoins').textContent = fmt(state.coins);
+        document.querySelectorAll('.stab-btn').forEach((b) => {
+          b.className = b.dataset.stab === shopTab ? 'stab-btn gold-btn rounded-xl py-1.5 text-[11px] font-extrabold' : 'stab-btn dama-card rounded-xl py-1.5 text-[11px] font-bold text-[#cbb591]';
+        });
+        const rem = Math.max(0, state.freeChestReadyAt - Date.now());
+        document.getElementById('shopBody').innerHTML = shopTab === 'coins' ? `
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="shFree" class="dama-card ${rem === 0 ? 'dama-card-active' : ''} rounded-2xl p-3 flex flex-col items-center gap-2"><span class="text-[12px] font-black text-[#ffe28a]">بسته رایگان</span><span class="text-[40px]">🎁</span><span class="w-full gold-btn rounded-xl py-1 text-[11px] font-black">${rem === 0 ? 'دریافت +۲۵۰' : 'در حال آماده‌سازی'}</span></button>
+            <button data-sc="5000" class="sh-buy dama-card rounded-2xl p-3 flex flex-col items-center gap-2"><span class="text-[12px] font-black">۵٬۰۰۰ سکه</span><span class="text-[40px]">💰</span><span class="w-full gold-btn rounded-xl py-1 text-[11px] font-black">۴۶ ⭐</span></button>
+            <button data-sc="20000" class="sh-buy dama-card rounded-2xl p-3 flex flex-col items-center gap-2"><span class="text-[12px] font-black">۲۰٬۰۰۰ سکه</span><span class="text-[40px]">🧰</span><span class="w-full gold-btn rounded-xl py-1 text-[11px] font-black">۱۶۰ ⭐</span></button>
+            <button data-sc="80000" class="sh-buy dama-card dama-card-active rounded-2xl p-3 flex flex-col items-center gap-2"><span class="text-[12px] font-black text-[#ffe28a]">۸۰٬۰۰۰ سکه</span><span class="text-[40px]">👑</span><span class="w-full gold-btn rounded-xl py-1 text-[11px] font-black">۵۳۰ ⭐</span></button>
+          </div>` : shopTab === 'tickets' ? `
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="shTkt" class="dama-card rounded-2xl p-3 flex flex-col items-center gap-2"><span class="text-[36px]">🎟️</span><span class="font-black">۵ بلیط ورود</span><span class="w-full gold-btn rounded-xl py-1 text-[11px] font-black">۱۵ ⭐</span></button>
+          </div>` : shopTab === 'chat' ? `
+          <div class="dama-card rounded-2xl p-4 text-center space-y-2"><div class="text-[32px]">💬</div><div class="font-black text-[#ffe28a]">بسته پیام‌های کوردی</div><div class="text-[11.5px] text-[#cbb591]">آماده اتصال به Telegram Stars (۲۵ ⭐)</div></div>` : `
+          <div class="dama-card dama-card-active rounded-2xl p-4 text-center space-y-2"><div class="text-[38px]">👑</div><div class="font-black text-[17px] gold-text">اشتراک VIP ماهانه</div><button id="shVip" class="w-full gold-btn rounded-xl py-2 font-black">${state.vip ? 'فعال ✅' : 'خرید ۱۲۰ ⭐ (دمو)'}</button></div>`;
+
+        document.getElementById('shFree')?.addEventListener('click', () => {
+          if (rem > 0) return toast('هنوز آماده نیست');
+          state.coins += 250; state.freeChestReadyAt = Date.now() + 4 * 3600 * 1000; saveState(); sfxChord(); toast('+۲۵۰ سکه!'); refreshShop();
+        });
+        document.querySelectorAll('.sh-buy').forEach((b) => (b.onclick = () => {
+          state.coins += Number(b.dataset.sc); saveState(); sfxChord(); toast(`+${fmt(b.dataset.sc)} سکه (حالت دمو Stars)!`); refreshShop();
+        }));
+        document.getElementById('shTkt')?.addEventListener('click', () => { state.tickets += 5; saveState(); toast('+۵ بلیط!'); refreshShop(); });
+        document.getElementById('shVip')?.addEventListener('click', () => { state.vip = true; state.unlockedFrames.push('sun'); state.activeFrame = 'sun'; saveState(); toast('VIP فعال شد!'); refreshShop(); });
+      }
+      document.querySelectorAll('.stab-btn').forEach((b) => (b.onclick = () => { shopTab = b.dataset.stab; refreshShop(); }));
+
+      function refreshSettings() {
+        const s = state.settings;
+        const row = (k, lbl, v) => `<div class="dama-card rounded-2xl px-3 py-2.5 flex justify-between items-center"><span class="font-bold text-[12.5px]">${lbl}</span><button data-st="${k}" class="toggle-switch ${v ? 'on' : ''}"><span class="toggle-knob"></span></button></div>`;
+        document.getElementById('settingsBody').innerHTML = `
+          ${row('music', 'پخش موسیقی (تنبور کوردی)', s.music)}
+          ${row('sfx', 'افکت‌های صوتی', s.sfx)}
+          <div class="dama-card rounded-2xl p-3 space-y-2">
+            <div class="text-[11.5px] font-bold text-[#cbb591]">کیفیت گرافیک</div>
+            <div class="grid grid-cols-5 gap-1">${[['auto','خودکار'],['low','کم'],['mid','متوسط'],['high','بالا'],['ultra','عالی']].map(([k,l]) => `<button data-gf="${k}" class="gf-btn py-1 rounded-lg text-[10px] font-bold ${s.graphics === k ? 'gold-btn' : 'bg-[#120d08] text-[#cbb591]'}">${l}</button>`).join('')}</div>
+          </div>
+          <div class="dama-card rounded-2xl p-3 flex justify-between items-center"><span class="text-[12px] font-bold text-[#cbb591]">زبان</span><div class="flex gap-1.5"><button data-lg="fa" class="lg-btn px-3 py-1 rounded-lg text-[11px] font-bold ${state.language === 'fa' ? 'gold-btn' : 'bg-[#120d08]'}">فارسی</button><button data-lg="ckb" class="lg-btn px-3 py-1 rounded-lg text-[11px] font-bold ${state.language === 'ckb' ? 'gold-btn' : 'bg-[#120d08]'}">کوردی</button></div></div>
+          <div class="dama-card rounded-2xl px-3 py-2.5 flex justify-between"><span class="text-[12px] text-[#cbb591]">آیدی تلگرام</span><span class="font-mono font-black text-[#ffe28a]">${state.tgId}</span></div>
+          <div class="dama-card rounded-2xl p-3 flex gap-2"><input id="setUname" class="dama-input flex-1" value="${state.username}" /><button id="setUnameBtn" class="gold-btn rounded-xl px-4 font-black text-[12px]">ثبت</button></div>
+          <button id="openAdminFromSet" class="w-full gold-btn rounded-2xl py-2.5 font-black text-[13px]">🛡️ ورود به پنل مدیریت بازی (ویژه مدیر)</button>
+        `;
+        document.querySelectorAll('[data-st]').forEach((b) => (b.onclick = () => { s[b.dataset.st] = !s[b.dataset.st]; if (b.dataset.st === 'music') updateMusic(); saveState(); refreshSettings(); }));
+        document.querySelectorAll('.gf-btn').forEach((b) => (b.onclick = () => { s.graphics = b.dataset.gf; saveState(); refreshSettings(); }));
+        document.querySelectorAll('.lg-btn').forEach((b) => (b.onclick = () => { state.language = b.dataset.lg; saveState(); applyLang(); refreshSettings(); }));
+        document.getElementById('setUnameBtn').onclick = () => { const v = document.getElementById('setUname').value.trim(); if (v) { state.username = v; saveState(); toast('ذخیره شد!'); refreshHome(); } };
+        document.getElementById('openAdminFromSet').onclick = () => openAdminGate('cities');
+      }
+
+      // =======================================================================
+      // 13. ADMIN PANEL (SECURITY GATE + CITIES CRUD + TEAMS CRUD + SLICER + BACKUP)
+      // =======================================================================
+      function openAdminGate(tab = 'cities') {
+        adminTab = tab;
+        if (adminUnlocked) return showScreen('admin');
+        if (state.admin.adminTgId && String(tgUser?.id || '') === String(state.admin.adminTgId)) {
+          adminUnlocked = true; return showScreen('admin');
+        }
+        openModal('ورود به پنل مدیریت بازی', `
+          <div class="space-y-3 text-center">
+            <div class="text-[36px]">🛡️</div>
+            <p class="text-[12px] text-[#cbb591]">پین مدیریت را وارد کنید (پین پیش‌فرض اولیه برای تست: <b class="text-[#ffe28a]">1234</b>)</p>
+            <input id="adminPinIn" type="password" inputmode="numeric" class="dama-input text-center text-[18px] tracking-widest" placeholder="••••" />
+            <button id="adminPinOk" class="w-full gold-btn rounded-xl py-2.5 font-black">ورود به پنل</button>
+          </div>
+        `);
+        document.getElementById('adminPinOk').onclick = () => {
+          if (document.getElementById('adminPinIn').value === state.admin.pin) {
+            adminUnlocked = true; closeModal(); showScreen('admin'); haptic('success');
+          } else { toast('پین اشتباه است!'); haptic('error'); }
+        };
+      }
+
+      document.getElementById('adminLockBtn').onclick = () => { adminUnlocked = false; showScreen('home'); toast('پنل مدیریت قفل شد'); };
+      document.querySelectorAll('.atab-btn').forEach((b) => (b.onclick = () => { adminTab = b.dataset.atab; refreshAdmin(); }));
+
+      function openCityForm(city = null) {
+        const isEdit = Boolean(city);
+        const c = city || { nameFa: '', nameKu: '', region: 'روژهەڵات', theme: 'emerald', entry: 500, prize: 1200, rounds: 3, minLevel: 1, status: 'active', desc: '' };
+        openModal(isEdit ? `ویرایش شهر ${c.nameFa}` : 'ایجاد شهر جدید', `
+          <div class="space-y-2 text-[12px]">
+            <input id="cfFa" class="dama-input" placeholder="نام فارسی (مثلاً مهاباد)" value="${c.nameFa}" />
+            <input id="cfKu" class="dama-input" placeholder="نام کوردی (مثلاً مەهاباد)" value="${c.nameKu}" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="cfReg" class="dama-input" placeholder="منطقه (روژهەڵات/باشوور/...)" value="${c.region}" />
+              <select id="cfTheme" class="dama-select">${Object.entries(CITY_THEMES).map(([k, v]) => `<option value="${k}" ${c.theme === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="cfEntry" type="number" class="dama-input" placeholder="ورودی سکه" value="${c.entry}" />
+              <input id="cfPrize" type="number" class="dama-input" placeholder="جایزه سکه" value="${c.prize}" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="cfRounds" class="dama-select">${[1, 3, 5, 7].map((r) => `<option value="${r}" ${Number(c.rounds) === r ? 'selected' : ''}>${toFa(r)} دست</option>`).join('')}</select>
+              <select id="cfStatus" class="dama-select">
+                <option value="active" ${c.status === 'active' ? 'selected' : ''}>فعال</option>
+                <option value="vip" ${c.status === 'vip' ? 'selected' : ''}>VIP</option>
+                <option value="disabled" ${c.status === 'disabled' ? 'selected' : ''}>غیرفعال</option>
+              </select>
+            </div>
+            <textarea id="cfDesc" class="dama-textarea" rows="2" placeholder="توضیحات کوتاه">${c.desc || ''}</textarea>
+            <button id="cfSave" class="w-full gold-btn rounded-xl py-2.5 font-black">${isEdit ? 'ذخیره تغییرات' : 'ایجاد شهر'}</button>
+          </div>
+        `);
+        document.getElementById('cfSave').onclick = () => {
+          const nameFa = document.getElementById('cfFa').value.trim();
+          if (!nameFa) return toast('نام فارسی الزامی است');
+          const data = {
+            nameFa,
+            nameKu: document.getElementById('cfKu').value.trim() || nameFa,
+            region: document.getElementById('cfReg').value.trim() || 'روژهەڵات',
+            theme: document.getElementById('cfTheme').value,
+            entry: Math.max(0, Number(document.getElementById('cfEntry').value) || 0),
+            prize: Math.max(0, Number(document.getElementById('cfPrize').value) || 0),
+            rounds: Number(document.getElementById('cfRounds').value) || 3,
+            status: document.getElementById('cfStatus').value,
+            desc: document.getElementById('cfDesc').value.trim(),
+          };
+          if (isEdit) Object.assign(city, data);
+          else state.cities.push({ id: uid('city'), ...data, minLevel: 1, score: 0, wins: 0 });
+          saveState(); closeModal(); refreshAdmin(); toast(isEdit ? 'شهر ویرایش شد!' : 'شهر جدید ایجاد شد!');
+        };
+      }
+
+      function openTeamForm(team = null) {
+        const isEdit = Boolean(team);
+        const t = team || { nameFa: '', nameKu: '', cityId: state.cities[0]?.id, captain: '', captainAvatar: 'man_1', color: '#f0c050', motto: '', points: 0, maxMembers: 15, members: [] };
+        openModal(isEdit ? `ویرایش تیم ${t.nameFa}` : 'ایجاد تیم جدید', `
+          <div class="space-y-2 text-[12px]">
+            <input id="tfFa" class="dama-input" placeholder="نام تیم (فارسی)" value="${t.nameFa}" />
+            <input id="tfKu" class="dama-input" placeholder="نام تیم (کوردی)" value="${t.nameKu}" />
+            <select id="tfCity" class="dama-select">${state.cities.map((c) => `<option value="${c.id}" ${t.cityId === c.id ? 'selected' : ''}>${c.nameFa} (${c.region})</option>`).join('')}</select>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="tfCap" class="dama-input" placeholder="نام کاپیتان" value="${t.captain}" />
+              <select id="tfAv" class="dama-select">${AVATAR_IDS.map((id) => `<option value="${id}" ${t.captainAvatar === id ? 'selected' : ''}>${avatarMeta(id).label}</option>`).join('')}</select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="tfPts" type="number" class="dama-input" placeholder="امتیاز اولیه" value="${t.points}" />
+              <input id="tfColor" type="color" class="dama-input h-[38px]" value="${t.color || '#f0c050'}" />
+            </div>
+            <input id="tfMotto" class="dama-input" placeholder="شعار تیم" value="${t.motto || ''}" />
+            <input id="tfMembers" class="dama-input" placeholder="اعضا (با ویرگول جدا کنید)" value="${(t.members || []).join(', ')}" />
+            <button id="tfSave" class="w-full gold-btn rounded-xl py-2.5 font-black">${isEdit ? 'ذخیره تغییرات' : 'ایجاد تیم'}</button>
+          </div>
+        `);
+        document.getElementById('tfSave').onclick = () => {
+          const nameFa = document.getElementById('tfFa').value.trim();
+          if (!nameFa) return toast('نام تیم الزامی است');
+          const data = {
+            nameFa,
+            nameKu: document.getElementById('tfKu').value.trim() || nameFa,
+            cityId: document.getElementById('tfCity').value,
+            captain: document.getElementById('tfCap').value.trim() || 'کاپیتان',
+            captainAvatar: document.getElementById('tfAv').value,
+            points: Number(document.getElementById('tfPts').value) || 0,
+            color: document.getElementById('tfColor').value,
+            motto: document.getElementById('tfMotto').value.trim(),
+            members: document.getElementById('tfMembers').value.split(/[,،]/).map((s) => s.trim()).filter(Boolean),
+          };
+          if (isEdit) Object.assign(team, data);
+          else state.teams.push({ id: uid('team'), ...data, wins: 0, maxMembers: 15 });
+          saveState(); closeModal(); refreshAdmin(); toast(isEdit ? 'تیم ویرایش شد!' : 'تیم جدید ایجاد شد!');
+        };
+      }
+
+      function refreshAdmin() {
+        document.querySelectorAll('.atab-btn').forEach((b) => {
+          b.className = b.dataset.atab === adminTab ? 'atab-btn gold-btn rounded-xl px-3 py-1.5 text-[11px] font-extrabold shrink-0' : 'atab-btn dama-card rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#cbb591] shrink-0';
+        });
+        const body = document.getElementById('adminBody');
+
+        if (adminTab === 'cities') {
+          body.innerHTML = `
+            <button id="adAddCity" class="w-full gold-btn rounded-xl py-2.5 font-black text-[12.5px]">+ ایجاد شهر جدید</button>
+            <div class="space-y-2">
+              ${state.cities.map((c) => `
+                <div class="dama-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-black text-[12.5px] text-white truncate">${c.nameFa} <span class="text-[#ffe28a] text-[10px]">(${c.region})</span></div>
+                    <div class="text-[10px] text-[#b8a382]">ورودی: ${fmt(c.entry)} • جایزه: ${fmt(c.prize)} • ${c.status}</div>
+                  </div>
+                  <div class="flex gap-1 shrink-0">
+                    <button data-ec="${c.id}" class="ad-ec bg-[#2f2317] border border-[#614824] rounded-lg px-2 py-1 text-[10.5px]">ویرایش</button>
+                    <button data-dc="${c.id}" class="ad-dc bg-rose-950/60 border border-rose-500/40 rounded-lg px-2 py-1 text-[10.5px] text-rose-300">حذف</button>
+                  </div>
+                </div>`).join('')}
+            </div>`;
+          document.getElementById('adAddCity').onclick = () => openCityForm(null);
+          body.querySelectorAll('.ad-ec').forEach((b) => (b.onclick = () => openCityForm(getCity(b.dataset.ec))));
+          body.querySelectorAll('.ad-dc').forEach((b) => (b.onclick = () => {
+            if (state.cities.length <= 1) return toast('حداقل یک شهر باید باقی بماند');
+            state.cities = state.cities.filter((c) => c.id !== b.dataset.dc);
+            saveState(); refreshAdmin(); toast('شهر حذف شد');
+          }));
+        } else if (adminTab === 'teams') {
+          body.innerHTML = `
+            <button id="adAddTeam" class="w-full gold-btn rounded-xl py-2.5 font-black text-[12.5px]">+ ایجاد تیم جدید</button>
+            <div class="space-y-2">
+              ${state.teams.map((t) => `
+                <div class="dama-card rounded-xl p-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    ${renderAvatar(t.captainAvatar, 36, 'default')}
+                    <div class="min-w-0">
+                      <div class="font-black text-[12.5px] text-white truncate">${t.nameFa}</div>
+                      <div class="text-[10px] text-[#b8a382] truncate">${getCity(t.cityId)?.nameFa || '-'} • امتیاز: ${fmt(t.points)}</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-1 shrink-0">
+                    <button data-et="${t.id}" class="ad-et bg-[#2f2317] border border-[#614824] rounded-lg px-2 py-1 text-[10.5px]">ویرایش</button>
+                    <button data-dt="${t.id}" class="ad-dt bg-rose-950/60 border border-rose-500/40 rounded-lg px-2 py-1 text-[10.5px] text-rose-300">حذف</button>
+                  </div>
+                </div>`).join('')}
+            </div>`;
+          document.getElementById('adAddTeam').onclick = () => openTeamForm(null);
+          body.querySelectorAll('.ad-et').forEach((b) => (b.onclick = () => openTeamForm(getTeam(b.dataset.et))));
+          body.querySelectorAll('.ad-dt').forEach((b) => (b.onclick = () => {
+            state.teams = state.teams.filter((t) => t.id !== b.dataset.dt);
+            saveState(); refreshAdmin(); toast('تیم حذف شد');
+          }));
+        } else if (adminTab === 'avatars') {
+          const loaded = countLoadedAvatars();
+          body.innerHTML = `
+            <div class="dama-card dama-card-active rounded-2xl p-3 text-center space-y-2.5">
+              <div class="font-black text-[14px] text-[#ffe28a]">${toFa(loaded)} از ۲۰ چهره واقعی بارگذاری شده</div>
+              <button id="adOpenSlicer" class="w-full gold-btn rounded-xl py-2.5 font-black text-[12.5px]">🖼️ بارگذاری پوستر اصلی آواتارها (برش خودکار هر ۲۰ چهره)</button>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              ${AVATAR_IDS.map((id) => `<div class="flex flex-col items-center">${renderAvatar(id, 46, 'default')}<span class="text-[8.5px] text-[#cbb591] mt-0.5">${avatarMeta(id).label}</span></div>`).join('')}
+            </div>`;
+          document.getElementById('adOpenSlicer').onclick = openPosterSlicerModal;
+        } else if (adminTab === 'security') {
+          body.innerHTML = `
+            <div class="dama-card rounded-2xl p-3 space-y-2.5 text-[12px]">
+              <label class="block">آیدی عددی تلگرام مدیر (باز شدن خودکار)
+                <input id="secTgId" class="dama-input mt-1" value="${state.admin.adminTgId}" placeholder="مثلاً 123456789" />
+              </label>
+              <label class="block">تغییر پین مدیریت
+                <input id="secPin" class="dama-input mt-1" value="${state.admin.pin}" />
+              </label>
+              <label class="block">آیدی پشتیبانی تلگرام
+                <input id="secSup" class="dama-input mt-1" value="${state.admin.supportHandle}" />
+              </label>
+              <button id="secSave" class="w-full gold-btn rounded-xl py-2.5 font-black">ذخیره تنظیمات امنیت</button>
+            </div>`;
+          document.getElementById('secSave').onclick = () => {
+            state.admin.adminTgId = document.getElementById('secTgId').value.trim();
+            state.admin.pin = document.getElementById('secPin').value.trim() || '1234';
+            state.admin.supportHandle = document.getElementById('secSup').value.trim();
+            saveState(); toast('تنظیمات امنیت ذخیره شد!');
+          };
+        } else {
+          body.innerHTML = `
+            <div class="space-y-2.5">
+              <button id="bkExport" class="w-full gold-btn rounded-xl py-2.5 font-black text-[12.5px]">⬇️ دانلود پشتیبان JSON (شهرها و تیم‌ها)</button>
+              <label class="block w-full dama-card rounded-xl py-2.5 text-center font-bold text-[#ffe28a] cursor-pointer">
+                ⬆️ بازیابی از فایل JSON
+                <input id="bkImport" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button id="bkReset" class="w-full dama-card border-rose-500/40 rounded-xl py-2.5 font-bold text-rose-300">بازنشانی شهرها و تیم‌ها به نمونه اولیه</button>
+            </div>`;
+          document.getElementById('bkExport').onclick = () => {
+            const payload = JSON.stringify({ cities: state.cities, teams: state.teams, admin: state.admin }, null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'kurdish_dama_backup.json';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+          };
+          document.getElementById('bkImport').onchange = (e) => {
+            const f = e.target.files?.[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = (ev) => {
+              try {
+                const d = JSON.parse(ev.target.result);
+                if (Array.isArray(d.cities)) state.cities = d.cities;
+                if (Array.isArray(d.teams)) state.teams = d.teams;
+                if (d.admin) state.admin = { ...state.admin, ...d.admin };
+                saveState(); refreshAdmin(); toast('پشتیبان بازیابی شد!');
+              } catch (err) { toast('فایل JSON نامعتبر است'); }
+            };
+            r.readAsText(f);
+          };
+          document.getElementById('bkReset').onclick = () => {
+            state.cities = structuredClone(DEFAULT_CITIES);
+            state.teams = structuredClone(DEFAULT_TEAMS);
+            saveState(); refreshAdmin(); toast('بازنشانی انجام شد!');
+          };
+        }
+      }
+
+      // =======================================================================
+      // 14. OFFICIAL KURDISH / TURKISH DAMA ENGINE + ALPHA-BETA AI
+      // =======================================================================
+      const DIRS = [
+        { dr: -1, dc: 0, id: 0, opp: 1 },
+        { dr: 1, dc: 0, id: 1, opp: 0 },
+        { dr: 0, dc: -1, id: 2, opp: 3 },
+        { dr: 0, dc: 1, id: 3, opp: 2 },
+      ];
+      const inB = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+      const isOwn = (v, p) => (p === 1 ? v > 0 : v < 0);
+      const isEn = (v, p) => (p === 1 ? v < 0 : v > 0);
+      const cloneB = (b) => b.map((r) => r.slice());
+
+      function initBoard() {
+        const b = Array.from({ length: 8 }, () => Array(8).fill(0));
+        for (let c = 0; c < 8; c++) { b[1][c] = -1; b[2][c] = -1; b[5][c] = 1; b[6][c] = 1; }
+        return b;
+      }
+
+      function findCaptures(board, r, c, p, lastDir, steps, out) {
+        const piece = board[r][c], dama = Math.abs(piece) === 2;
+        let more = false;
+        if (!dama) {
+          const fwd = p === 1 ? -1 : 1;
+          for (const d of DIRS) {
+            if (d.dr === -fwd) continue;
+            if (lastDir !== -1 && d.opp === lastDir) continue;
+            const mr = r + d.dr, mc = c + d.dc, lr = r + d.dr * 2, lc = c + d.dc * 2;
+            if (!inB(lr, lc)) continue;
+            if (isEn(board[mr][mc], p) && board[lr][lc] === 0) {
+              more = true;
+              const cv = board[mr][mc];
+              board[r][c] = 0; board[mr][mc] = 0; board[lr][lc] = piece;
+              steps.push({ fromR: r, fromC: c, toR: lr, toC: lc, capR: mr, capC: mc });
+              // Official rule: regular piece reaching back rank stops capture chain and promotes on turn end
+              if ((p === 1 && lr === 0) || (p === -1 && lr === 7)) {
+                out.push({ startR: steps[0].fromR, startC: steps[0].fromC, steps: steps.map((s) => ({ ...s })), captures: steps.length });
+              } else {
+                findCaptures(board, lr, lc, p, d.id, steps, out);
+              }
+              steps.pop();
+              board[lr][lc] = 0; board[mr][mc] = cv; board[r][c] = piece;
+            }
+          }
+        } else {
+          for (const d of DIRS) {
+            if (lastDir !== -1 && d.opp === lastDir) continue;
+            let nr = r + d.dr, nc = c + d.dc;
+            while (inB(nr, nc) && board[nr][nc] === 0) { nr += d.dr; nc += d.dc; }
+            if (!inB(nr, nc) || !isEn(board[nr][nc], p)) continue;
+            const cr = nr, cc = nc, cv = board[cr][cc];
+            let lr = cr + d.dr, lc = cc + d.dc;
+            while (inB(lr, lc) && board[lr][lc] === 0) {
+              more = true;
+              board[r][c] = 0; board[cr][cc] = 0; board[lr][lc] = piece;
+              steps.push({ fromR: r, fromC: c, toR: lr, toC: lc, capR: cr, capC: cc });
+              findCaptures(board, lr, lc, p, d.id, steps, out);
+              steps.pop();
+              board[lr][lc] = 0; board[cr][cc] = cv; board[r][c] = piece;
+              lr += d.dr; lc += d.dc;
+            }
+          }
+        }
+        if (!more && steps.length > 0) {
+          out.push({ startR: steps[0].fromR, startC: steps[0].fromC, steps: steps.map((s) => ({ ...s })), captures: steps.length });
+        }
+      }
+
+      function getLegal(board, p) {
+        const caps = [], tmp = cloneB(board);
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (isOwn(tmp[r][c], p)) findCaptures(tmp, r, c, p, -1, [], caps);
+        if (caps.length > 0) {
+          const mx = Math.max(...caps.map((s) => s.captures));
+          return { isCapture: true, maxCaptures: mx, sequences: caps.filter((s) => s.captures === mx) };
+        }
+        const qs = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const v = board[r][c]; if (!isOwn(v, p)) continue;
+          if (Math.abs(v) === 1) {
+            const fwd = p === 1 ? -1 : 1;
+            for (const d of DIRS) {
+              if (d.dr === -fwd) continue;
+              const nr = r + d.dr, nc = c + d.dc;
+              if (inB(nr, nc) && board[nr][nc] === 0) qs.push({ startR: r, startC: c, steps: [{ fromR: r, fromC: c, toR: nr, toC: nc, capR: -1, capC: -1 }], captures: 0 });
+            }
+          } else {
+            for (const d of DIRS) {
+              let nr = r + d.dr, nc = c + d.dc;
+              while (inB(nr, nc) && board[nr][nc] === 0) {
+                qs.push({ startR: r, startC: c, steps: [{ fromR: r, fromC: c, toR: nr, toC: nc, capR: -1, capC: -1 }], captures: 0 });
+                nr += d.dr; nc += d.dc;
+              }
+            }
+          }
+        }
+        return { isCapture: false, maxCaptures: 0, sequences: qs };
+      }
+
+      function applySeq(board, seq, p) {
+        const b = cloneB(board); let pv = b[seq.steps[0].fromR][seq.steps[0].fromC];
+        for (const s of seq.steps) { b[s.fromR][s.fromC] = 0; if (s.capR >= 0) b[s.capR][s.capC] = 0; b[s.toR][s.toC] = pv; }
+        const last = seq.steps[seq.steps.length - 1];
+        if (p === 1 && pv === 1 && last.toR === 0) b[last.toR][last.toC] = 2;
+        if (p === -1 && pv === -1 && last.toR === 7) b[last.toR][last.toC] = -2;
+        return b;
+      }
+
+      function countP(board) {
+        let w = 0, wd = 0, b = 0, bd = 0;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const v = board[r][c];
+          if (v === 1) w++; else if (v === 2) { w++; wd++; } else if (v === -1) b++; else if (v === -2) { b++; bd++; }
+        }
+        return { w, wd, b, bd };
+      }
+
+      function evalBoard(board) {
+        let s = 0, wc = 0, bc = 0;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const v = board[r][c]; if (!v) continue;
+          const ctr = (3.5 - Math.abs(c - 3.5)) * 4;
+          if (v === 1) { wc++; s += 100 + (6 - r) * 14 + ctr; }
+          else if (v === 2) { wc++; s += 420 + ctr; }
+          else if (v === -1) { bc++; s -= (100 + (r - 1) * 14 + ctr); }
+          else if (v === -2) { bc++; s -= (420 + ctr); }
+        }
+        if (bc === 0) return 99999; if (wc === 0) return -99999; if (wc === 1 && bc === 1) return 0;
+        return s;
+      }
+
+      function ab(board, depth, a, b, maxP) {
+        const cnt = countP(board);
+        if (cnt.w === 0) return -99999 - depth; if (cnt.b === 0) return 99999 + depth;
+        if (cnt.w === 1 && cnt.b === 1) return 0;
+        const legal = getLegal(board, maxP ? 1 : -1);
+        if (!legal.sequences.length) return maxP ? -99999 - depth : 99999 + depth;
+        if (depth === 0) return evalBoard(board);
+        if (maxP) {
+          let v = -Infinity;
+          for (const seq of legal.sequences) { v = Math.max(v, ab(applySeq(board, seq, 1), depth - 1, a, b, false)); a = Math.max(a, v); if (b <= a) break; }
+          return v;
+        }
+        let v = Infinity;
+        for (const seq of legal.sequences) { v = Math.min(v, ab(applySeq(board, seq, -1), depth - 1, a, b, true)); b = Math.min(b, v); if (b <= a) break; }
+        return v;
+      }
+
+      function pickAiMove(board, diff, p = -1) {
+        const seqs = getLegal(board, p).sequences;
+        if (seqs.length <= 1) return seqs[0] || null;
+        if (p === -1 && diff === 'easy' && Math.random() < 0.6) return seqs[Math.floor(Math.random() * seqs.length)];
+        const depth = diff === 'advanced' ? 3 : diff === 'medium' ? 2 : 1;
+        let best = p === -1 ? Infinity : -Infinity, cands = [];
+        for (const seq of seqs) {
+          const ev = ab(applySeq(board, seq, p), depth - 1, -Infinity, Infinity, p === -1) + (Math.random() * 4 - 2);
+          if ((p === -1 && ev < best) || (p === 1 && ev > best)) { best = ev; cands = [seq]; }
+          else if (Math.abs(ev - best) < 3) cands.push(seq);
+        }
+        return cands[Math.floor(Math.random() * cands.length)];
+      }
+
+      const match = {
+        mode: 'training', diff: 'medium', oppName: 'حریف', oppAvatar: 'man_2',
+        cityId: 'c_piranshahr', teamId: 't_piran_lions', stake: 0, prize: 60, label: 'تمرینی',
+        board: initBoard(), turn: 1, legal: null, selected: null, activeChain: null, chainIdx: 0,
+        history: [], gameOver: false, botToken: 0, animating: false, anim: null, particles: [], lastMove: null, hintMove: null, quiet: 0,
+      };
+
+      const canvas = document.getElementById('boardCanvas');
+      const ctx = canvas.getContext('2d');
+      let bSize = 340, cSize = 42.5, woodCache = null;
+
+      function resizeBoard() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        bSize = rect.width; cSize = bSize / 8;
+        canvas.width = Math.floor(bSize * dpr); canvas.height = Math.floor(bSize * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        woodCache = null;
+      }
+
+      function buildWood() {
+        const sz = Math.ceil(bSize), off = document.createElement('canvas'); off.width = sz; off.height = sz;
+        const o = off.getContext('2d'), cs = sz / 8;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const light = (r + c) % 2 === 0;
+          o.fillStyle = light ? '#caa06c' : '#7b4c24';
+          o.fillRect(c * cs, r * cs, cs + 0.5, cs + 0.5);
+          o.strokeStyle = light ? 'rgba(255,245,220,0.09)' : 'rgba(20,10,4,0.16)';
+          for (let i = 1; i <= 4; i++) {
+            const x = c * cs + (cs / 5) * i;
+            o.beginPath(); o.moveTo(x, r * cs); o.lineTo(x + Math.sin(r + c + i) * 3, (r + 1) * cs); o.stroke();
+          }
+        }
+        woodCache = off;
+      }
+
+      function drawSun(x, y, r) {
+        ctx.save(); ctx.translate(x, y); ctx.beginPath();
+        for (let i = 0; i < 42; i++) {
+          const a = (Math.PI * i) / 21 - Math.PI / 2, rad = i % 2 === 0 ? r : r * 0.5;
+          if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath(); ctx.fillStyle = '#ffe28a'; ctx.fill(); ctx.restore();
+      }
+
+      function drawPiece(x, y, rad, v, sc = 1) {
+        const w = v > 0, dama = Math.abs(v) === 2, r = rad * sc;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(x, y + r * 0.13, r * 0.98, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fill();
+        const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+        if (w) { g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#f0e6d2'); g.addColorStop(1, '#ab987a'); }
+        else { g.addColorStop(0, '#5a5a5e'); g.addColorStop(0.55, '#252529'); g.addColorStop(1, '#09090b'); }
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+        if (dama) { ctx.strokeStyle = '#f0c050'; ctx.lineWidth = 2.6; ctx.stroke(); }
+        ctx.beginPath(); ctx.arc(x, y, r * 0.72, 0, Math.PI * 2);
+        ctx.strokeStyle = w ? 'rgba(120,100,70,0.34)' : 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1.3; ctx.stroke();
+        if (dama) drawSun(x, y, r * 0.48);
+        ctx.restore();
+      }
+
+      function getTargets() {
+        if (!match.selected || !match.legal) return [];
+        const seqs = match.activeChain || match.legal.sequences.filter((s) => s.startR === match.selected.r && s.startC === match.selected.c);
+        const idx = match.activeChain ? match.chainIdx : 0;
+        const seen = new Set(), out = [];
+        for (const s of seqs) {
+          const st = s.steps[idx]; if (!st) continue;
+          const k = `${st.toR},${st.toC}`;
+          if (!seen.has(k)) { seen.add(k); out.push({ r: st.toR, c: st.toC, capR: st.capR, capC: st.capC }); }
+        }
+        return out;
+      }
+
+      function drawBoard() {
+        if (bSize <= 0) return;
+        if (!woodCache) buildWood();
+        ctx.drawImage(woodCache, 0, 0, bSize, bSize);
+        if (match.lastMove) {
+          ctx.fillStyle = 'rgba(240,192,80,0.18)';
+          ctx.fillRect(match.lastMove.fromC * cSize, match.lastMove.fromR * cSize, cSize, cSize);
+          ctx.fillRect(match.lastMove.toC * cSize, match.lastMove.toR * cSize, cSize, cSize);
+        }
+        if (match.hintMove) {
+          ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3;
+          ctx.strokeRect(match.hintMove.fromC * cSize + 3, match.hintMove.fromR * cSize + 3, cSize - 6, cSize - 6);
+          ctx.strokeRect(match.hintMove.toC * cSize + 3, match.hintMove.toR * cSize + 3, cSize - 6, cSize - 6);
+        }
+        if (!match.gameOver && match.legal?.isCapture && (match.mode === '2p' || match.turn === 1)) {
+          const forced = new Set(match.activeChain ? [`${match.selected.r},${match.selected.c}`] : match.legal.sequences.map((s) => `${s.startR},${s.startC}`));
+          ctx.strokeStyle = '#f0c050'; ctx.lineWidth = 2.6;
+          forced.forEach((k) => { const [r, c] = k.split(',').map(Number); ctx.strokeRect(c * cSize + 2, r * cSize + 2, cSize - 4, cSize - 4); });
+        }
+        if (match.selected) { ctx.fillStyle = 'rgba(240,192,80,0.3)'; ctx.fillRect(match.selected.c * cSize, match.selected.r * cSize, cSize, cSize); }
+
+        const pr = cSize * 0.41;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+          const v = match.board[r][c]; if (!v) continue;
+          if (match.anim && match.anim.fromR === r && match.anim.fromC === c) continue;
+          drawPiece((c + 0.5) * cSize, (r + 0.5) * cSize, pr, v, match.selected?.r === r && match.selected?.c === c ? 1.07 : 1);
+        }
+        getTargets().forEach((t) => {
+          ctx.fillStyle = 'rgba(240,192,80,0.9)';
+          ctx.beginPath(); ctx.arc((t.c + 0.5) * cSize, (t.r + 0.5) * cSize, cSize * 0.16, 0, Math.PI * 2); ctx.fill();
+          if (t.capR >= 0) {
+            ctx.strokeStyle = 'rgba(239,68,68,0.88)'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc((t.capC + 0.5) * cSize, (t.capR + 0.5) * cSize, cSize * 0.43, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+        if (match.anim) {
+          const p = Math.min(1, (performance.now() - match.anim.t0) / 170), e = 1 - Math.pow(1 - p, 3);
+          const cr = match.anim.fromR + (match.anim.toR - match.anim.fromR) * e;
+          const cc = match.anim.fromC + (match.anim.toC - match.anim.fromC) * e;
+          drawPiece((cc + 0.5) * cSize, (cr + 0.5) * cSize, pr, match.anim.piece, 1.08);
+          if (p >= 1) { const fn = match.anim.done; match.anim = null; match.animating = false; fn?.(); }
+        }
+        if (match.anim) requestAnimationFrame(drawBoard);
+      }
+
+      function updateGameHud() {
+        const cnt = countP(match.board), ct = getCity(match.cityId), pCt = getCity(state.joinedCityId);
+        const t = I18N[state.language] || I18N.fa;
+        document.getElementById('gameOppAvatar').innerHTML = renderAvatar(match.oppAvatar, 38, 'default');
+        document.getElementById('gamePlayerAvatar').innerHTML = renderAvatar(state.selectedAvatar, 38, null);
+        document.getElementById('gameOppName').textContent = match.oppName;
+        document.getElementById('gamePlayerName').textContent = state.username;
+        document.getElementById('gameOppCityBadge').textContent = ct?.nameFa || '';
+        document.getElementById('gamePlayerCityBadge').textContent = pCt?.nameFa || '';
+        document.getElementById('gameOppStatus').textContent = t.darBlack;
+        document.getElementById('gamePlayerStatus').textContent = `${t.darWhite} • ${match.turn === 1 ? t.yourTurn : t.oppTurn}`;
+        document.getElementById('gameOppCap').textContent = toFa(16 - cnt.w);
+        document.getElementById('gameOppDamas').textContent = toFa(cnt.bd);
+        document.getElementById('gamePlayerCap').textContent = toFa(16 - cnt.b);
+        document.getElementById('gamePlayerDamas').textContent = toFa(cnt.wd);
+        document.getElementById('gameMatchBadge').textContent = match.label;
+        document.getElementById('gameScoreRatio').textContent = `${toFa(cnt.w)} - ${toFa(cnt.b)}`;
+        document.getElementById('gameGuideToast').textContent = match.gameOver ? t.gameOver : match.legal?.isCapture ? t.mustCapture : match.turn === 1 ? t.yourTurn : t.oppTurn;
+        document.getElementById('gUndoBtn').disabled = match.history.length === 0;
+        document.getElementById('gSfxIcon').textContent = state.settings.sfx ? '🔊' : '🔇';
+        drawBoard();
+      }
+
+      function startMatch(cfg) {
+        Object.assign(match, {
+          ...cfg, board: initBoard(), turn: 1, selected: null, activeChain: null, chainIdx: 0,
+          history: [], gameOver: false, botToken: match.botToken + 1, animating: false, anim: null, lastMove: null, hintMove: null, quiet: 0,
+        });
+        match.legal = getLegal(match.board, 1);
+        showScreen('game');
+        updateGameHud();
+      }
+
+      function finishMatch(winner, reason) {
+        match.gameOver = true; match.botToken++;
+        state.stats.total++;
+        const city = getCity(match.cityId), team = getTeam(match.teamId);
+        state.stats.byCity[city.id] = state.stats.byCity[city.id] || { played: 0, wins: 0 };
+        state.stats.byCity[city.id].played++;
+        let reward = 0, xp = 15, tr = 0;
+
+        if (winner === 1) {
+          state.stats.wins++; state.stats.streak++; state.stats.byCity[city.id].wins++;
+          if (state.stats.streak > state.stats.bestStreak) state.stats.bestStreak = state.stats.streak;
+          reward = match.prize || 0; xp = 45; tr = 15;
+          state.coins += reward; state.xp += xp; state.trophies += tr;
+          city.score += 20; city.wins++;
+          if (team) { team.points += 25; team.wins++; }
+          sfxChord([293.66, 369.99, 440, 587.33], 0.7); haptic('success');
+        } else if (winner === -1) {
+          state.stats.losses++; state.stats.streak = 0; sfxChord([220, 196], 0.5); haptic('error');
+        } else {
+          state.stats.draws++; reward = Math.round((match.stake || 0) * 0.8); state.coins += reward;
+        }
+        saveState();
+
+        openModal(winner === 1 ? 'سەرکەوتن! پیروزی 🎉' : winner === -1 ? 'پایان بازی' : 'مساوی', `
+          <div class="text-center space-y-3">
+            <p class="text-[12.5px] text-[#cbb591]">${reason}</p>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="dama-card rounded-xl p-2"><div class="text-[15px] font-black text-[#ffe28a]">+${fmt(reward)}</div><div class="text-[9.5px]">سکه</div></div>
+              <div class="dama-card rounded-xl p-2"><div class="text-[15px] font-black text-sky-400">+${fmt(xp)}</div><div class="text-[9.5px]">XP</div></div>
+              <div class="dama-card rounded-xl p-2"><div class="text-[15px] font-black text-emerald-400">+${fmt(tr)}</div><div class="text-[9.5px]">کاپ شهر</div></div>
+            </div>
+            <div class="flex gap-2">
+              <button id="mReplay" class="flex-1 gold-btn rounded-xl py-2 font-black">بازی دوباره</button>
+              <button id="mHome" class="flex-1 dama-card rounded-xl py-2 font-bold">بازگشت</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('mReplay').onclick = () => { closeModal(); startMatch({ ...match, stake: 0 }); };
+        document.getElementById('mHome').onclick = () => { closeModal(); showScreen('home'); };
+      }
+
+      function endTurn(lastR, lastC, capCnt) {
+        const v = match.board[lastR][lastC];
+        const t = I18N[state.language] || I18N.fa;
+        if (match.turn === 1 && v === 1 && lastR === 0) {
+          match.board[lastR][lastC] = 2;
+          state.stats.damasMade++;
+          sfxChord([392, 493.88, 587.33], 0.35);
+          haptic('success');
+          toast(t.aghaPromoted, 2400);
+        }
+        if (match.turn === -1 && v === -1 && lastR === 7) {
+          match.board[lastR][lastC] = -2;
+          sfxChord([392, 493.88, 587.33], 0.35);
+          toast(t.aghaPromoted, 2000);
+        }
+        match.quiet = capCnt > 0 ? 0 : match.quiet + 1;
+        match.selected = null; match.activeChain = null; match.chainIdx = 0; match.hintMove = null;
+        match.turn = -match.turn;
+        match.legal = getLegal(match.board, match.turn);
+
+        const cnt = countP(match.board);
+        if (cnt.w === 0) return finishMatch(-1, 'تمام دارهای سفید گرفته شد.');
+        if (cnt.b === 0) return finishMatch(1, 'تمام دارهای سیاه گرفته شد!');
+        if (!match.legal.sequences.length) return finishMatch(-match.turn, 'حریف حرکت قانونی ندارد.');
+        if (cnt.w === 1 && cnt.b === 1) return finishMatch(0, 'قانون ۱ دار در برابر ۱ دار: مساوی شد.');
+        if (match.quiet >= 40) return finishMatch(0, '۴۰ حرکت بدون برداشت: مساوی.');
+        updateGameHud();
+
+        if (match.mode !== '2p' && match.turn === -1 && !match.gameOver) {
+          const tok = ++match.botToken;
+          setTimeout(() => {
+            if (tok !== match.botToken || match.gameOver) return;
+            const seq = pickAiMove(match.board, match.diff, -1);
+            if (!seq) return finishMatch(1, 'حریف حرکتی ندارد.');
+            runBot(seq, 0, tok);
+          }, 360);
+        }
+      }
+
+      function animStep(st, pv, combo, done) {
+        match.animating = true;
+        match.anim = {
+          piece: pv, fromR: st.fromR, fromC: st.fromC, toR: st.toR, toC: st.toC, t0: performance.now(),
+          done: () => {
+            match.board[st.fromR][st.fromC] = 0;
+            if (st.capR >= 0) { match.board[st.capR][st.capC] = 0; sfxCapture(combo); haptic('medium'); }
+            else { sfxMove(); haptic('light'); }
+            match.board[st.toR][st.toC] = pv;
+            match.lastMove = { fromR: st.fromR, fromC: st.fromC, toR: st.toR, toC: st.toC };
+            done();
+          }
+        };
+        requestAnimationFrame(drawBoard);
+      }
+
+      function runBot(seq, i, tok) {
+        if (tok !== match.botToken || match.gameOver) return;
+        const st = seq.steps[i], pv = match.board[st.fromR][st.fromC];
+        animStep(st, pv, i + 1, () => {
+          if (i + 1 < seq.steps.length) setTimeout(() => runBot(seq, i + 1, tok), 110);
+          else endTurn(st.toR, st.toC, seq.captures);
+        });
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (match.gameOver || match.animating || (match.mode !== '2p' && match.turn === -1)) return;
+        ensureAudio();
+        const rect = canvas.getBoundingClientRect();
+        const c = Math.floor((e.clientX - rect.left) / (rect.width / 8));
+        const r = Math.floor((e.clientY - rect.top) / (rect.height / 8));
+        if (!inB(r, c)) return;
+
+        if (match.activeChain) {
+          if (!getTargets().find((t) => t.r === r && t.c === c)) return;
+          const matching = match.activeChain.filter((s) => s.steps[match.chainIdx]?.toR === r && s.steps[match.chainIdx]?.toC === c);
+          const st = matching[0].steps[match.chainIdx], pv = match.board[st.fromR][st.fromC];
+          animStep(st, pv, match.chainIdx + 1, () => {
+            match.chainIdx++;
+            const more = matching.filter((s) => s.steps.length > match.chainIdx);
+            if (more.length) { match.activeChain = more; match.selected = { r: st.toR, c: st.toC }; drawBoard(); }
+            else endTurn(st.toR, st.toC, match.chainIdx);
+          });
+          return;
+        }
+        if (match.selected) {
+          if (getTargets().find((t) => t.r === r && t.c === c)) {
+            match.history.push({ board: cloneB(match.board), turn: match.turn, lastMove: match.lastMove });
+            const matching = match.legal.sequences.filter((s) => s.startR === match.selected.r && s.startC === match.selected.c && s.steps[0].toR === r && s.steps[0].toC === c);
+            const st = matching[0].steps[0], pv = match.board[st.fromR][st.fromC];
+            animStep(st, pv, 1, () => {
+              const more = matching.filter((s) => s.steps.length > 1);
+              if (more.length) { match.activeChain = more; match.chainIdx = 1; match.selected = { r: st.toR, c: st.toC }; drawBoard(); }
+              else endTurn(st.toR, st.toC, st.capR >= 0 ? 1 : 0);
+            });
+            return;
+          }
+        }
+        if (isOwn(match.board[r][c], match.turn) && match.legal.sequences.some((s) => s.startR === r && s.startC === c)) {
+          match.selected = { r, c }; sfxMove(); drawBoard();
+        } else { match.selected = null; drawBoard(); }
+      });
+
+      document.getElementById('gUndoBtn').onclick = () => {
+        if (!match.history.length || match.animating) return;
+        match.botToken++; const snap = match.history.pop();
+        match.board = snap.board; match.turn = snap.turn; match.lastMove = snap.lastMove;
+        match.selected = null; match.activeChain = null; match.chainIdx = 0; match.gameOver = false;
+        match.legal = getLegal(match.board, match.turn); updateGameHud();
+      };
+      document.getElementById('gHintBtn').onclick = () => {
+        if (match.gameOver || match.turn !== 1) return;
+        const best = pickAiMove(match.board, 'medium', 1);
+        if (best) { match.hintMove = best.steps[0]; drawBoard(); toast('حرکت پیشنهادی با کادر سبز مشخص شد'); }
+      };
+      document.getElementById('gRestartBtn').onclick = () => startMatch({ ...match, stake: 0 });
+      document.getElementById('gSfxBtn').onclick = () => { state.settings.sfx = !state.settings.sfx; saveState(); updateGameHud(); };
+      document.getElementById('gExitBtn').onclick = () => { match.botToken++; showScreen('home'); };
+
+      window.addEventListener('resize', () => { if (currentScreen === 'game') { resizeBoard(); drawBoard(); } });
+      window.addEventListener('load', () => { refreshHome(); loadAvatarsFromStorage(); updateMusic(); });
+      refreshHome();
+    })();
+  </script>
+</body>
+</html>
